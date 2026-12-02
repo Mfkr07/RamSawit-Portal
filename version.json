@@ -1,31 +1,30 @@
 {
-  "latest_version": "2.5.9",
-  "version_code": 259,
+  "latest_version": "2.5.10",
+  "version_code": 2510,
   "min_supported_version": "2.0.0",
-  "release_date": "2026-11-24",
-  "title": "RamSawit v2.5.9 Stabil (ARM64 Ringan)",
+  "release_date": "2026-12-02",
+  "title": "RamSawit v2.5.10 Stabil (ARM64 & Windows x64)",
   "changelog": [
-    "Rilis paket APK arsitektur ARM64 (arm64-v8a) yang 60% lebih ringan (27.1 MB vs 68.6 MB)",
-    "Penambahan tombol refresh riwayat percakapan asisten AI di ponsel Android",
-    "Peningkatan stabilitas koneksi AI dengan proteksi timeout, auto-retry, dan isolasi soket",
-    "Dukungan resmi Cloudflare Tunnel dan Google Gemini Direct API",
-    "Agentic Tool Calling membaca database multi-periode secara real-time"
+    "Perbaikan menyeluruh loop Agentic Tool Calling & pemulihan respons HTTP 200 kosong tanpa jatuh ke fallback lokal",
+    "Penambahan tool analisis rincian periode (jenis buah, pabrik PKS, biaya operasional, metode pembayaran, dan tren harian)",
+    "Konteks AI jujur, objektif, dan dinamis (nama bulan otomatis serta pembedaan tegas antara sampel dan agregasi penuh)",
+    "Rilis sinkron untuk Android ARM64 (27.2 MB) dan Windows Desktop x64 (15.3 MB)"
   ],
   "release_notes": {
-    "id": "Pembaruan v2.5.9 menghadirkan paket APK ARM64 yang jauh lebih ringan (hanya 27.1 MB), tombol refresh percakapan AI di ponsel, serta koneksi AI yang stabil dan tahan banting.",
-    "en": "Version 2.5.9 delivers a lightweight ARM64 APK (~27.1 MB), a mobile chat refresh button, and rock-solid AI connection stability."
+    "id": "Pembaruan v2.5.10 memperbaiki akar masalah fallback HTTP 200 pada Agentic AI, menambah tool breakdown periode bebas, serta memperbarui konteks AI agar menjawab secara jujur, objektif, dan fleksibel di Android maupun Windows.",
+    "en": "Version 2.5.10 resolves the root causes of empty HTTP 200 AI fallbacks, adds full period breakdown tools, and updates dynamic context for honest, objective, and flexible AI answers on Android and Windows."
   },
   "downloads": {
     "android": {
-      "url": "downloads/RamSawit_V.2.5.9_arm64.apk",
-      "filename": "RamSawit_V.2.5.9_arm64.apk",
-      "file_size": "27.1 MB",
+      "url": "downloads/RamSawit_V.2.5.10_arm64.apk",
+      "filename": "RamSawit_V.2.5.10_arm64.apk",
+      "file_size": "27.2 MB",
       "mime_type": "application/vnd.android.package-archive"
     },
     "windows": {
-      "url": "downloads/RamSawit_V.2.5.4_Windows.zip",
-      "filename": "RamSawit_V.2.5.4_Windows.zip",
-      "file_size": "15.9 MB",
+      "url": "downloads/RamSawit_V.2.5.10_Windows.zip",
+      "filename": "RamSawit_V.2.5.10_Windows.zip",
+      "file_size": "15.3 MB",
       "mime_type": "application/zip"
     }
   }
