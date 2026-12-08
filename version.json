@@ -1,30 +1,30 @@
 {
-  "latest_version": "2.5.10",
-  "version_code": 2510,
+  "latest_version": "2.6.0",
+  "version_code": 2600,
   "min_supported_version": "2.0.0",
-  "release_date": "2026-12-02",
-  "title": "RamSawit v2.5.10 Stabil (ARM64 & Windows x64)",
+  "release_date": "2026-12-08",
+  "title": "RamSawit v2.6.0 Stabil (Offline-First Sync & Security Hardening)",
   "changelog": [
-    "Perbaikan menyeluruh loop Agentic Tool Calling & pemulihan respons HTTP 200 kosong tanpa jatuh ke fallback lokal",
-    "Penambahan tool analisis rincian periode (jenis buah, pabrik PKS, biaya operasional, metode pembayaran, dan tren harian)",
-    "Konteks AI jujur, objektif, dan dinamis (nama bulan otomatis serta pembedaan tegas antara sampel dan agregasi penuh)",
-    "Rilis sinkron untuk Android ARM64 (27.2 MB) dan Windows Desktop x64 (15.3 MB)"
+    "Keamanan Supabase v2.6.0: pengetatan RLS, pencabutan akses SELECT publik anon, security_invoker pada 12 views, pemblokiran hard-DELETE transaksi, serta kolom alasan_pembatalan",
+    "Arsitektur Offline-First penuh dengan Drift SQLite schema v3 dan SyncEngine dua arah (Push/Pull LWW + tombstone delete + SyncStatusBar global)",
+    "Bundel font lokal IBM Plex Sans untuk dukungan offline penuh & pembersihan konfigurasi kredensial hardcoded AI/Cloud",
+    "Perbaikan kalkulasi Decimal tanpa floating-point error, parsing WeightFormatter Indonesia, filter metode pembayaran & ekspor Excel numerik, serta isolasi tenant"
   ],
   "release_notes": {
-    "id": "Pembaruan v2.5.10 memperbaiki akar masalah fallback HTTP 200 pada Agentic AI, menambah tool breakdown periode bebas, serta memperbarui konteks AI agar menjawab secara jujur, objektif, dan fleksibel di Android maupun Windows.",
-    "en": "Version 2.5.10 resolves the root causes of empty HTTP 200 AI fallbacks, adds full period breakdown tools, and updates dynamic context for honest, objective, and flexible AI answers on Android and Windows."
+    "id": "Pembaruan v2.6.0 menghadirkan pengamanan RLS Supabase produksi, sinkronisasi offline-first dua arah Drift v3, font lokal IBM Plex Sans tanpa ketergantungan internet, serta perbaikan akurasi Decimal dan modul pengeluaran, saldo, dashboard, dan pengiriman pabrik.",
+    "en": "Version 2.6.0 brings production Supabase RLS hardening, bidirectional Drift v3 offline-first sync, bundled IBM Plex Sans fonts, and Decimal precision plus bug fixes across expense, balance, dashboard, and mill delivery modules."
   },
   "downloads": {
     "android": {
-      "url": "downloads/RamSawit_V.2.5.10_arm64.apk",
-      "filename": "RamSawit_V.2.5.10_arm64.apk",
-      "file_size": "27.2 MB",
+      "url": "https://github.com/Mfkr07/RamSawit-App/releases/download/v2.6.0/app-release.apk",
+      "filename": "app-release.apk",
+      "file_size": "ARM64 APK",
       "mime_type": "application/vnd.android.package-archive"
     },
     "windows": {
-      "url": "downloads/RamSawit_V.2.5.10_Windows.zip",
-      "filename": "RamSawit_V.2.5.10_Windows.zip",
-      "file_size": "15.3 MB",
+      "url": "https://github.com/Mfkr07/RamSawit-App/releases/download/v2.6.0/RamSawit_Windows_x64.zip",
+      "filename": "RamSawit_Windows_x64.zip",
+      "file_size": "Windows x64 ZIP",
       "mime_type": "application/zip"
     }
   }
