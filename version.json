@@ -1,29 +1,29 @@
 {
-  "latest_version": "2.6.0",
-  "version_code": 2600,
+  "latest_version": "2.6.1",
+  "version_code": 2601,
   "min_supported_version": "2.0.0",
   "release_date": "2026-12-08",
-  "title": "RamSawit v2.6.0 Stabil (ARM64 & Windows x64)",
+  "title": "RamSawit v2.6.1 Stabil (ARM64 & Windows x64)",
   "changelog": [
-    "Keamanan Supabase v2.6.0: pengetatan RLS, pencabutan akses SELECT publik anon, security_invoker pada 12 views, pemblokiran hard-DELETE transaksi, serta kolom alasan_pembatalan",
-    "Arsitektur Offline-First penuh dengan Drift SQLite schema v3 dan SyncEngine dua arah (Push/Pull LWW + tombstone delete + SyncStatusBar global)",
-    "Bundel font lokal IBM Plex Sans untuk dukungan offline penuh & pembersihan konfigurasi kredensial hardcoded AI/Cloud",
+    "Perbaikan error HTTP 400 Bad Request saat sinkronisasi awal ratusan transaksi dengan batching transaksi_item (40 ID/batch) & paginasi Pull SyncEngine",
+    "Penerjemahan error SyncStatusBar menjadi pesan bahasa Indonesia yang jelas lewat AppExceptionHelper serta fallback kompatibilitas skema lama",
+    "Keamanan Supabase v2.6.0, Drift SQLite schema v3 offline-first dua arah, font lokal IBM Plex Sans, dan perbaikan presisi Decimal penuh",
     "Rilis sinkron untuk Android ARM64 (27.8 MB) dan Windows Desktop x64 (15.7 MB)"
   ],
   "release_notes": {
-    "id": "Pembaruan v2.6.0 menghadirkan pengamanan RLS Supabase produksi, sinkronisasi offline-first dua arah Drift v3, font lokal IBM Plex Sans tanpa ketergantungan internet, serta perbaikan akurasi Decimal dan modul pengeluaran, saldo, dashboard, dan pengiriman pabrik.",
-    "en": "Version 2.6.0 brings production Supabase RLS hardening, bidirectional Drift v3 offline-first sync, bundled IBM Plex Sans fonts, and Decimal precision plus bug fixes across expense, balance, dashboard, and mill delivery modules."
+    "id": "Pembaruan v2.6.1 memperbaiki kegagalan sinkronisasi HTTP 400 Bad Request saat menarik transaksi historis dalam jumlah banyak, menambahkan paginasi Pull serta fallback kompatibilitas tabel lama di Android dan Windows.",
+    "en": "Version 2.6.1 fixes the HTTP 400 Bad Request error during initial sync on large transaction histories by batching item pulls, adding pagination, and improving legacy schema fallback across Android and Windows."
   },
   "downloads": {
     "android": {
-      "url": "downloads/RamSawit_V.2.6.0_arm64.apk",
-      "filename": "RamSawit_V.2.6.0_arm64.apk",
+      "url": "downloads/RamSawit_V.2.6.1_arm64.apk",
+      "filename": "RamSawit_V.2.6.1_arm64.apk",
       "file_size": "27.8 MB",
       "mime_type": "application/vnd.android.package-archive"
     },
     "windows": {
-      "url": "downloads/RamSawit_V.2.6.0_Windows.zip",
-      "filename": "RamSawit_V.2.6.0_Windows.zip",
+      "url": "downloads/RamSawit_V.2.6.1_Windows.zip",
+      "filename": "RamSawit_V.2.6.1_Windows.zip",
       "file_size": "15.7 MB",
       "mime_type": "application/zip"
     }

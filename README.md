@@ -31,8 +31,8 @@ Repositori mandiri website portal unduhan dan dokumentasi publik aplikasi **RamS
 ├── images/             # Logo resmi RamSawit
 ├── screenshots/        # Tangkapan layar aplikasi riil
 └── downloads/          # Paket binary rilis resmi & skema database:
-    ├── RamSawit_V.2.6.0_arm64.apk
-    ├── RamSawit_V.2.6.0_Windows.zip
+    ├── RamSawit_V.2.6.1_arm64.apk
+    ├── RamSawit_V.2.6.1_Windows.zip
     ├── RamSawit_V.2.5.4.apk
     └── master_tenant_schema.sql
 ```
@@ -50,7 +50,7 @@ Website portal ini bersifat **statis murni (jamstack)** tanpa server backend yan
    ```bash
    git init
    git add .
-   git commit -m "2.6.0 feat: portal ramsawit dengan panduan lengkap & biner v2.6.0"
+   git commit -m "2.6.1 feat: portal ramsawit dengan panduan lengkap & biner v2.6.1"
    git branch -M main
    git remote add origin https://github.com/<username>/ramsawit-portal.git
    git push -u origin main
