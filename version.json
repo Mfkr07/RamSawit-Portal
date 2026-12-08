@@ -3,12 +3,12 @@
   "version_code": 2600,
   "min_supported_version": "2.0.0",
   "release_date": "2026-12-08",
-  "title": "RamSawit v2.6.0 Stabil (Offline-First Sync & Security Hardening)",
+  "title": "RamSawit v2.6.0 Stabil (ARM64 & Windows x64)",
   "changelog": [
     "Keamanan Supabase v2.6.0: pengetatan RLS, pencabutan akses SELECT publik anon, security_invoker pada 12 views, pemblokiran hard-DELETE transaksi, serta kolom alasan_pembatalan",
     "Arsitektur Offline-First penuh dengan Drift SQLite schema v3 dan SyncEngine dua arah (Push/Pull LWW + tombstone delete + SyncStatusBar global)",
     "Bundel font lokal IBM Plex Sans untuk dukungan offline penuh & pembersihan konfigurasi kredensial hardcoded AI/Cloud",
-    "Perbaikan kalkulasi Decimal tanpa floating-point error, parsing WeightFormatter Indonesia, filter metode pembayaran & ekspor Excel numerik, serta isolasi tenant"
+    "Rilis sinkron untuk Android ARM64 (27.8 MB) dan Windows Desktop x64 (15.7 MB)"
   ],
   "release_notes": {
     "id": "Pembaruan v2.6.0 menghadirkan pengamanan RLS Supabase produksi, sinkronisasi offline-first dua arah Drift v3, font lokal IBM Plex Sans tanpa ketergantungan internet, serta perbaikan akurasi Decimal dan modul pengeluaran, saldo, dashboard, dan pengiriman pabrik.",
@@ -16,15 +16,15 @@
   },
   "downloads": {
     "android": {
-      "url": "https://github.com/Mfkr07/RamSawit-App/releases/download/v2.6.0/app-release.apk",
-      "filename": "app-release.apk",
-      "file_size": "ARM64 APK",
+      "url": "downloads/RamSawit_V.2.6.0_arm64.apk",
+      "filename": "RamSawit_V.2.6.0_arm64.apk",
+      "file_size": "27.8 MB",
       "mime_type": "application/vnd.android.package-archive"
     },
     "windows": {
-      "url": "https://github.com/Mfkr07/RamSawit-App/releases/download/v2.6.0/RamSawit_Windows_x64.zip",
-      "filename": "RamSawit_Windows_x64.zip",
-      "file_size": "Windows x64 ZIP",
+      "url": "downloads/RamSawit_V.2.6.0_Windows.zip",
+      "filename": "RamSawit_V.2.6.0_Windows.zip",
+      "file_size": "15.7 MB",
       "mime_type": "application/zip"
     }
   }
