@@ -1,6 +1,18 @@
 [build]
   publish = "."
 
+[[redirects]]
+  from = "/instalasi"
+  to = "/panduan"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/instalasi.html"
+  to = "/panduan"
+  status = 301
+  force = true
+
 [[headers]]
   for = "/version.json"
   [headers.values]
@@ -14,3 +26,10 @@
   [headers.values]
     Access-Control-Allow-Origin = "*"
     Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/downloads/master_tenant_schema.sql"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+    Cache-Control = "no-cache, must-revalidate"
+    Content-Type = "application/sql; charset=utf-8"

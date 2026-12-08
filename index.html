@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261012_v5" />
+  <link rel="stylesheet" href="styles.css?v=20261208_v6" />
   <link rel="icon" href="images/logo.png" type="image/png" />
 </head>
 <body>
@@ -24,7 +24,7 @@
       <nav class="nav-links" id="navLinks">
         <a href="index.html" data-i18n="nav.home">Beranda</a>
         <a href="fitur.html" data-i18n="nav.features">Fitur</a>
-        <a href="instalasi.html" data-i18n="nav.install">Panduan Instalasi</a>
+        <a href="panduan.html" data-i18n="nav.guide">Panduan</a>
         <a href="changelog.html" data-i18n="nav.changelog">Changelog</a>
       </nav>
       <div class="nav-tools">
@@ -385,30 +385,30 @@
       <div class="section-head" style="text-align:center">
         <span class="eyebrow reveal" data-i18n="vid.eyebrow">Video demo</span>
         <h2 class="reveal d1" data-i18n="vid.title">Lihat RamSawit beraksi</h2>
-        <p class="lead reveal d2" style="margin:0 auto">Saksikan simulasi interaktif seluruh 14 modul aplikasi: penimbangan TBS petani, penyelesaian PKS &amp; klaim susut, hingga audit laba rugi.</p>
+        <p class="lead reveal d2" style="margin:0 auto">Simulasi visual alur kerja terpadu mulai dari penimbangan TBS petani, penyelesaian slip PKS &amp; klaim susut, hingga audit laba bersih.</p>
       </div>
-      <div class="video-hook reveal" id="videoDemoBox">
-        <div class="video-preview-layer" id="videoPreviewLayer">
-          <img src="screenshots/dashboard_kasir_demo.png" alt="Pratinjau Video Demo RamSawit" class="video-poster" />
-          <div class="video-overlay" id="videoPlayTrigger">
-            <div class="play" aria-label="Putar Video Demo">
-              <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+      <div class="video-banner-card reveal" id="videoDemoBox">
+        <div class="video-banner-grid" id="videoPreviewLayer">
+          <div class="video-banner-media">
+            <img src="screenshots/dashboard_admin_supabase_aktif.png" alt="Pratinjau Dashboard Operasional RamSawit" loading="lazy" />
+            <span class="video-banner-media-tag">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              <span>RamSawit Enterprise v2.5.10</span>
+            </span>
+          </div>
+          <div class="video-banner-content">
+            <span class="video-soon-badge" data-i18n="vid.badge_soon">Segera Hadir</span>
+            <h3 data-i18n="vid.banner_title">Video Demo &amp; Tutorial Lengkap Sedang Dipersiapkan</h3>
+            <p data-i18n="vid.banner_desc">Video panduan lengkap mulai dari instalasi, setup Supabase, hingga simulasi operasional penuh sedang dipersiapkan. Sementara itu, ikuti panduan tertulis lengkap kami.</p>
+            <div class="video-banner-actions">
+              <a href="panduan.html" class="btn btn-primary">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                <span data-i18n="vid.banner_btn">Buka Panduan Lengkap</span>
+              </a>
             </div>
-            <p data-i18n="vid.cta">Putar video demo operasional (Full HD)</p>
-            <small data-i18n="vid.soon">Screencast interaktif 14 modul aplikasi (3m 52s)</small>
           </div>
         </div>
-        <video id="localVideoPlayer" class="video-native-player" controls preload="metadata" style="display:none; width:100%; border-radius:var(--radius); box-shadow:0 12px 36px rgba(0,0,0,0.12);">
-          <source src="downloads/RamSawit_Enterprise_v2.4.6_Full_Feature_Live_Demo.mp4" type="video/mp4" />
-          Browser Anda tidak mendukung tag video HTML5.
-        </video>
         <div id="youtubeEmbedContainer" class="video-youtube-container" style="display:none; width:100%; aspect-ratio:16/9; border-radius:var(--radius); overflow:hidden;"></div>
-      </div>
-      <div class="video-actions" style="margin-top:16px; display:flex; justify-content:center; gap:16px; flex-wrap:wrap;">
-        <a href="downloads/RamSawit_Enterprise_v2.4.6_Full_Feature_Live_Demo.mp4" download class="btn-ghost" style="display:inline-flex; align-items:center; gap:8px; font-size:0.9rem; padding:8px 16px;">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span>Unduh Berkas Video MP4 (4.2 MB)</span>
-        </a>
       </div>
     </section>
     <!-- HIGHLIGHT FITUR UTAMA ARSITEKTUR -->
@@ -472,7 +472,7 @@
               <li><b>OS</b><span>Windows 10 (64-bit) ke atas</span></li>
               <li><b>RAM</b><span>Minimal 4 GB</span></li>
               <li><b>Storage</b><span>250 MB ruang kosong</span></li>
-              <li><b>Status</b><span data-i18n="dl.soon">Segera hadir</span></li>
+              <li><b>Status</b><span class="status-active-pill" data-i18n="req.win_status">Tersedia (Windows 10/11 64-bit)</span></li>
             </ul>
           </div>
         </div>
@@ -601,7 +601,7 @@
           <h4 data-i18n="ft.pages">Halaman</h4>
           <a href="index.html" data-i18n="nav.home">Beranda</a>
           <a href="fitur.html" data-i18n="nav.features">Fitur</a>
-          <a href="instalasi.html" data-i18n="nav.install">Panduan Instalasi</a>
+          <a href="panduan.html" data-i18n="nav.guide">Panduan</a>
           <a href="changelog.html" data-i18n="nav.changelog">Changelog</a>
           <a href="privasi.html" data-i18n="nav.privacy">Kebijakan Privasi</a>
           <a href="syarat.html" data-i18n="nav.terms">Syarat Penggunaan</a>
@@ -615,6 +615,7 @@
         </div>
         <div class="footer-col">
           <h4 data-i18n="ft.contact">Kontak Pengembang</h4>
+          <a href="https://wa.me/6281374141166?text=Halo%2C%20saya%20tertarik%20menggunakan%20aplikasi%20RamSawit%20tanpa%20ribet%20(dibantu%20setup).%20Bisa%20dibantu%20info%20lebih%20lanjut%3F" target="_blank" rel="noopener noreferrer">WhatsApp: +62 813-7414-1166</a>
           <a href="https://t.me/mfkr07" target="_blank" rel="noopener">Telegram: @mfkr07</a>
           <a href="mailto:calonmaou@gmail.com">calonmaou@gmail.com</a>
           <span>Dukungan Operasional Ram Sawit</span>
@@ -629,6 +630,6 @@
   </footer>
 
   <div id="calcToast" class="calc-toast"></div>
-  <script src="app.js?v=20261012_v5"></script>
+  <script src="app.js?v=20261208_v6"></script>
 </body>
 </html>

@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panduan Lengkap Instalasi, Setup Database &amp; Pemakaian — RamSawit</title>
+  <meta name="description" content="Panduan resmi RamSawit: instalasi APK Android & Windows Desktop, setup database gratis Supabase (BYOD), script SQL master siap copy-paste, aktivasi Admin, dan panduan operasional harian." />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261208_v6" />
+  <link rel="icon" href="images/logo.png" type="image/png" />
+</head>
+<body>
+  <header class="topnav">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="images/logo.png" alt="Logo RamSawit" width="46" height="46" />
+        <span class="brand-name">RamSawit</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" data-i18n="nav.home">Beranda</a>
+        <a href="fitur.html" data-i18n="nav.features">Fitur</a>
+        <a href="panduan.html" data-i18n="nav.guide">Panduan</a>
+        <a href="changelog.html" data-i18n="nav.changelog">Changelog</a>
+      </nav>
+      <div class="nav-tools">
+        <div class="search-wrap">
+          <span class="search-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+          <input class="search-input" id="searchInput" data-i18n-ph="nav.search.ph" placeholder="Cari…" autocomplete="off" />
+          <div class="search-results" id="searchResults"></div>
+        </div>
+        <button class="lang-btn" id="langBtn" aria-label="Ganti bahasa">EN</button>
+        <button class="icon-btn" id="themeBtn" aria-label="Mode gelap / terang">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow reveal" data-i18n="guide.hero.eyebrow">Panduan Resmi Enterprise · v2.5.10 &amp; Skema SQL v2.6.0</span>
+        <h1 class="reveal d1" data-i18n="guide.hero.title">Panduan Instalasi, Setup Cloud &amp; Operasional RamSawit</h1>
+        <p class="lead reveal d2" data-i18n="guide.hero.sub">Ikuti panduan lengkap mulai dari pemasangan aplikasi di Android &amp; Windows, setup database gratis Supabase, hingga pemakaian harian seluruh 7 alur operasional ram sawit.</p>
+      </div>
+    </section>
+
+    <!-- STICKY / JUMP-LINK TABLE OF CONTENTS -->
+    <div class="guide-toc-wrap" aria-label="Daftar Isi Panduan">
+      <div class="container">
+        <nav class="guide-toc">
+          <span class="guide-toc-label" data-i18n="guide.toc.label">Daftar Isi</span>
+          <a href="#instalasi" class="active" data-i18n="guide.toc.1">1. Instalasi Aplikasi</a>
+          <a href="#supabase" data-i18n="guide.toc.2">2. Setup Supabase</a>
+          <a href="#sql-script" data-i18n="guide.toc.3">3. Script SQL Master</a>
+          <a href="#koneksi-admin" data-i18n="guide.toc.4">4. Koneksi &amp; Admin</a>
+          <a href="#cara-pakai" data-i18n="guide.toc.5">5. Cara Pakai Aplikasi</a>
+          <a href="#bantuan-wa" data-i18n="guide.toc.6">6. Bantuan WhatsApp</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         BAGIAN 1: INSTALASI APLIKASI (ANDROID & WINDOWS)
+         ============================================================ -->
+    <section class="container guide-section" id="instalasi">
+      <div class="section-head" style="margin-bottom:24px;">
+        <span class="guide-section-num reveal" data-i18n="guide.s1.num">Bagian 1 dari 6</span>
+        <h2 class="reveal d1" data-i18n="guide.s1.title">Instalasi Aplikasi (Android &amp; Windows)</h2>
+        <p class="lead reveal d2" data-i18n="guide.s1.sub">Pasang aplikasi kasir mandiri di ponsel Android maupun komputer meja timbangan Windows 64-bit.</p>
+      </div>
+
+      <!-- Platform 1A: Android -->
+      <div class="guide-platform-block">
+        <h3 class="guide-platform-title reveal">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--primary);"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          <span data-i18n="inst.and_title">Untuk Ponsel Android (APK v2.5.10 ARM64)</span>
+        </h3>
+        <div class="steps">
+          <div class="step reveal">
+            <div class="step-num">01</div>
+            <h3 data-i18n="inst.1t">Unduh file APK Resmi</h3>
+            <p data-i18n="inst.1d">Ketuk tombol unduh di bawah ini. File berekstensi .apk arsitektur ARM64 (v2.5.10, ~27.2 MB) akan tersimpan di folder Unduhan.</p>
+            <div style="margin-top:18px">
+              <a href="downloads/RamSawit_V.2.5.10_arm64.apk" download class="btn btn-primary btn-block">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                <span>Unduh APK ARM64 v2.5.10 (27.2 MB)</span>
+              </a>
+            </div>
+          </div>
+          <div class="step reveal d1">
+            <div class="step-num">02</div>
+            <h3 data-i18n="inst.2t">Izinkan sumber tidak dikenal</h3>
+            <p data-i18n="inst.2d">Buka Pengaturan → Keamanan → aktifkan “Instal aplikasi yang tidak dikenal” untuk browser/Chrome. Cukup sekali saja.</p>
+          </div>
+          <div class="step reveal d2">
+            <div class="step-num">03</div>
+            <h3 data-i18n="inst.3t">Buka &amp; pasang</h3>
+            <p data-i18n="inst.3d">Ketuk file APK yang sudah diunduh, lalu ketuk “Instal”. Setelah selesai, ikon RamSawit muncul di layar utama.</p>
+          </div>
+        </div>
+        <p class="note reveal" data-i18n="inst.note">Tips Android: jika muncul peringatan Play Protect, pilih “Tetap instal” — file APK ini langsung dari pengembang resmi RamSawit.</p>
+      </div>
+
+      <!-- Platform 1B: Windows -->
+      <div class="guide-platform-block">
+        <h3 class="guide-platform-title reveal">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--primary);"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <span data-i18n="inst.win_title">Untuk Komputer Windows (Desktop 64-bit)</span>
+        </h3>
+        <div class="steps">
+          <div class="step reveal">
+            <div class="step-num">01</div>
+            <h3 data-i18n="inst.win1t">Unduh Paket Aplikasi Windows</h3>
+            <p data-i18n="inst.win1d">Unduh paket RamSawit_V.2.5.10_Windows.zip (~15.3 MB) yang sudah dilengkapi runtime Visual C++ dan database SQLite.</p>
+            <div style="margin-top:18px">
+              <a href="downloads/RamSawit_V.2.5.10_Windows.zip" download class="btn btn-primary btn-block">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Unduh Paket Windows (.ZIP 15.3 MB)</span>
+              </a>
+            </div>
+          </div>
+          <div class="step reveal d1">
+            <div class="step-num">02</div>
+            <h3 data-i18n="inst.win2t">Ekstrak Berkas ZIP</h3>
+            <p data-i18n="inst.win2d">Klik kanan pada berkas ZIP yang diunduh lalu pilih Extract All untuk mendapatkan folder mandiri aplikasi.</p>
+          </div>
+          <div class="step reveal d2">
+            <div class="step-num">03</div>
+            <h3 data-i18n="inst.win3t">Buka &amp; Siap Pakai</h3>
+            <p data-i18n="inst.win3d">Jalankan file <code>RamSawit.exe</code> di dalam folder. Aplikasi RamSawit langsung siap dipakai tanpa instalasi manual.</p>
+          </div>
+        </div>
+        <p class="note reveal" data-i18n="inst.win_note">Tips Windows: jika muncul dialog perlindungan Windows SmartScreen saat pertama kali dibuka, klik “More info” lalu pilih “Run anyway”.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         BAGIAN 2: SETUP DATABASE CLOUD GRATIS DI SUPABASE (BYOD)
+         ============================================================ -->
+    <section class="container guide-section" id="supabase">
+      <div class="section-head" style="margin-bottom:28px;">
+        <span class="guide-section-num reveal" data-i18n="guide.s2.num">Bagian 2 dari 6</span>
+        <h2 class="reveal d1" data-i18n="guide.s2.title">Setup Database Cloud Gratis di Supabase (BYOD)</h2>
+        <p class="lead reveal d2" data-i18n="guide.s2.sub">RamSawit mengusung arsitektur Bring-Your-Own-Database: seluruh data transaksi tersimpan di akun cloud milik Anda sendiri secara gratis dan privat.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step-num">01</div>
+          <h3 data-i18n="guide.s2.1t">Buat Project Supabase Baru</h3>
+          <p data-i18n="guide.s2.1d">Buka supabase.com, daftar akun gratis, klik "New Project", buat password database, dan pilih Region "Southeast Asia (Singapore)" agar koneksi dari Indonesia cepat. Tunggu ~2 menit hingga project aktif.</p>
+          <div style="margin-top:14px;">
+            <a href="https://supabase.com/dashboard" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" style="width:100%; font-size:0.86rem; min-height:38px; padding:8px 14px;">
+              <span>Buka Supabase Dashboard ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="step reveal d1">
+          <div class="step-num">02</div>
+          <h3 data-i18n="guide.s2.2t">Salin Project URL &amp; Anon Key</h3>
+          <p data-i18n="guide.s2.2d">Masuk ke menu Project Settings (ikon roda gigi) → API. Salin "Project URL" (https://xxxx.supabase.co) serta API Key bagian "anon public" (eyJhbGci...).</p>
+        </div>
+
+        <div class="step reveal d2">
+          <div class="step-num">03</div>
+          <h3 data-i18n="guide.s2.3t">Buka SQL Editor → New Query</h3>
+          <p data-i18n="guide.s2.3d">Klik menu "SQL Editor" di bilah kiri Supabase, klik "+ New Query", tempelkan Script SQL Master pada Bagian 3 di bawah ini, lalu tekan tombol "Run".</p>
+        </div>
+      </div>
+
+      <div class="guide-callout warn reveal" data-i18n="guide.s2.note">
+        Catatan Keamanan: Gunakan hanya kunci "anon public" di dalam aplikasi. Jangan pernah membagikan kunci rahasia "service_role" kepada siapa pun.
+      </div>
+    </section>
+
+    <!-- ============================================================
+         BAGIAN 3: SCRIPT SQL MASTER SIAP COPY-PASTE
+         ============================================================ -->
+    <section class="container guide-section" id="sql-script">
+      <div class="section-head" style="margin-bottom:20px;">
+        <span class="guide-section-num reveal" data-i18n="guide.s3.num">Bagian 3 dari 6</span>
+        <h2 class="reveal d1" data-i18n="guide.s3.title">Script SQL Master Siap Copy-Paste</h2>
+        <p class="lead reveal d2" data-i18n="guide.s3.sub">Skrip tunggal ini membangun seluruh 10 tabel, trigger nomor nota otomatis, kolom kalkulasi presisi, 12 views laporan (security_invoker), serta kebijakan keamanan Row Level Security (RLS).</p>
+      </div>
+
+      <div class="sql-code-box reveal">
+        <div class="sql-toolbar">
+          <div class="sql-file-meta">
+            <span class="sql-filename">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              <span>master_tenant_schema.sql (v2.6.0)</span>
+            </span>
+            <span class="sql-badge" data-i18n="guide.sql.lines">693 baris · PostgreSQL 15+</span>
+          </div>
+          <div class="sql-actions">
+            <button type="button" class="sql-copy-btn" data-copy-target="masterSqlCode">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span data-copy-label data-i18n="guide.sql.copy">Salin Script SQL</span>
+            </button>
+            <a href="downloads/master_tenant_schema.sql" download="master_tenant_schema.sql" class="sql-dl-btn">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="guide.sql.dl">Unduh .SQL</span>
+            </a>
+          </div>
+        </div>
+        <pre class="sql-pre"><code id="masterSqlCode">-- ==============================================================================
+-- MASTER TENANT SCHEMA - RAMSAWIT (APLIKASI TRANSAKSI JUAL BELI TBS SAWIT)
+-- Target Database: PostgreSQL 15+ / Supabase
+-- Versi Skema: v2.6.0 (Konsolidasi Penuh Seluruh Modul, Offline Sync &amp; Security Hardening)
+--
+-- PANDUAN PENGGUNAAN UNTUK ORGANISASI BARU:
+-- 1. Buat project baru di https://supabase.com (pilih region Singapore).
+-- 2. Buka menu "SQL Editor" di sidebar Supabase.
+-- 3. Copy-paste seluruh isi file ini ke dalam SQL Editor, lalu klik tombol "Run".
+-- 4. Buka menu Project Settings -&gt; API:
+--    - Salin "Project URL" (https://xxxx.supabase.co)
+--    - Salin "anon public" API Key (eyJh...)
+-- 5. Buka aplikasi RamSawit (Windows / Android), klik tombol "Setup Organisasi &amp; Database",
+--    masukkan Nama Organisasi, URL, dan Anon Key tersebut, klik "Uji Koneksi", lalu "Simpan".
+-- 6. Daftar akun pertama melalui tab "Daftar" di aplikasi, lalu jadikan akun tersebut Admin
+--    dengan menjalankan query berikut di SQL Editor Supabase:
+--    UPDATE public.profiles SET role = 'admin'
+--    WHERE id = (SELECT id FROM auth.users WHERE email = 'email-anda@contoh.com');
+-- ==============================================================================
+
+BEGIN;
+
+-- ==============================================================================
+-- 1. EXTENSIONS
+-- ==============================================================================
+CREATE EXTENSION IF NOT EXISTS "pgcrypto"; -- UUID generator
+CREATE EXTENSION IF NOT EXISTS pg_trgm;    -- Pencarian teks cepat (fuzzy/trigram search)
+
+-- ==============================================================================
+-- 2. TABEL: PROFILES (User &amp; Role Management)
+-- ==============================================================================
+CREATE TABLE IF NOT EXISTS public.profiles (
+    id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
+    nama TEXT NOT NULL,
+    role TEXT NOT NULL DEFAULT 'kasir' CHECK (role IN ('admin', 'kasir')),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- Function &amp; Trigger: Otomatis membuat profile dengan role default ketat 'kasir'
+-- saat user baru mendaftar via Supabase Auth (promosi ke 'admin' hanya via SQL Editor).
+CREATE OR REPLACE FUNCTION public.handle_new_user()
+RETURNS TRIGGER AS $$
+BEGIN
+    INSERT INTO public.profiles (id, nama, role)
+    VALUES (
+        NEW.id,
+        COALESCE(NULLIF(TRIM(NEW.raw_user_meta_data-&gt;&gt;'nama'), ''), NEW.email),
+        'kasir'
+    )
+    ON CONFLICT (id) DO NOTHING;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
+CREATE TRIGGER on_auth_user_created
+    AFTER INSERT ON auth.users
+    FOR EACH ROW EXECUTE PROCEDURE public.handle_new_user();
+
+-- Trigger Helper: Auto-update updated_at pada tabel-tabel data
+CREATE OR REPLACE FUNCTION public.set_updated_at()
+RETURNS TRIGGER AS $$
+BEGIN
+    NEW.updated_at = NOW();
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+-- ==============================================================================
+-- 3. TABEL MASTER: PENJUAL (Petani / Supplier TBS)
+-- ==============================================================================
+CREATE TABLE IF NOT EXISTS public.penjual (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    nama TEXT NOT NULL,
+    no_telepon TEXT,
+    alamat TEXT,
+    catatan TEXT,
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    created_by UUID REFERENCES public.profiles(id),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_penjual_nama ON public.penjual USING gin (nama gin_trgm_ops);
+
+DROP TRIGGER IF EXISTS trg_penjual_updated_at ON public.penjual;
+CREATE TRIGGER trg_penjual_updated_at
+    BEFORE UPDATE ON public.penjual
+    FOR EACH ROW EXECUTE PROCEDURE public.set_updated_at();
+
+-- ==============================================================================
+-- 4. TABEL MASTER: JENIS BUAH (TBS)
+-- ==============================================================================
+CREATE TABLE IF NOT EXISTS public.jenis_buah (
+    id SMALLINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    kode TEXT NOT NULL UNIQUE,
+    nama TEXT NOT NULL UNIQUE,
+    is_active BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+-- Seed awal master jenis buah standar industri TBS
+INSERT INTO public.jenis_buah (kode, nama) VALUES
+    ('TB', 'Tandan Besar'),
+    ('TK', 'Tandan Kecil'),
+    ('BR', 'Berondolan')
+ON CONFLICT (kode) DO NOTHING;
+
+-- ==============================================================================
+-- 5. TABEL MASTER: PABRIK KELAPA SAWIT (PKS)
+-- ==============================================================================
+CREATE TABLE IF NOT EXISTS public.pabrik (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    nama TEXT NOT NULL,
+    alamat TEXT,
+    kontak TEXT,
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    created_by UUID REFERENCES public.profiles(id),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_pabrik_nama ON public.pabrik USING gin (nama gin_trgm_ops);
+
+DROP TRIGGER IF EXISTS trg_pabrik_updated_at ON public.pabrik;
+CREATE TRIGGER trg_pabrik_updated_at
+    BEFORE UPDATE ON public.pabrik
+    FOR EACH ROW EXECUTE PROCEDURE public.set_updated_at();
+
+-- ==============================================================================
+-- 6. TABEL MASTER: JENIS PENGELUARAN
+-- ==============================================================================
+CREATE TABLE IF NOT EXISTS public.jenis_pengeluaran (
+    id SMALLINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    nama TEXT NOT NULL UNIQUE,
+    is_active BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+-- Seed awal kategori pengeluaran operasional ramp
+INSERT INTO public.jenis_pengeluaran (nama) VALUES
+    ('BBM/Transportasi'),
+    ('Gaji/Upah'),
+    ('Perawatan Kendaraan'),
+    ('Operasional Kantor'),
+    ('Lain-lain')
+ON CONFLICT (nama) DO NOTHING;
+
+-- ==============================================================================
+-- 7. TABEL TRANSAKSI: PEMBELIAN TBS DARI PETANI (Header &amp; Detail)
+-- ==============================================================================
+CREATE TABLE IF NOT EXISTS public.transaksi (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    kode_transaksi TEXT NOT NULL UNIQUE,
+    penjual_id UUID NOT NULL REFERENCES public.penjual(id),
+    tanggal_transaksi DATE NOT NULL DEFAULT CURRENT_DATE,
+    status TEXT NOT NULL DEFAULT 'selesai' CHECK (status IN ('draft', 'selesai', 'dibatalkan')),
+    jenis_pembayaran TEXT NOT NULL DEFAULT 'tunai' CHECK (jenis_pembayaran IN ('tunai', 'non_tunai')),
+    catatan TEXT,
+    alasan_pembatalan TEXT,
+    created_by UUID REFERENCES public.profiles(id),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+ALTER TABLE public.transaksi ADD COLUMN IF NOT EXISTS alasan_pembatalan TEXT;
+
+CREATE INDEX IF NOT EXISTS idx_transaksi_tanggal ON public.transaksi (tanggal_transaksi DESC);
+CREATE INDEX IF NOT EXISTS idx_transaksi_penjual ON public.transaksi (penjual_id);
+CREATE INDEX IF NOT EXISTS idx_transaksi_status ON public.transaksi (status);
+CREATE INDEX IF NOT EXISTS idx_transaksi_jenis_pembayaran ON public.transaksi (jenis_pembayaran);
+
+DROP TRIGGER IF EXISTS trg_transaksi_updated_at ON public.transaksi;
+CREATE TRIGGER trg_transaksi_updated_at
+    BEFORE UPDATE ON public.transaksi
+    FOR EACH ROW EXECUTE PROCEDURE public.set_updated_at();
+
+-- Trigger Auto-generate kode transaksi TRX-YYYYMMDD-0001
+CREATE OR REPLACE FUNCTION public.generate_kode_transaksi()
+RETURNS TRIGGER AS $$
+DECLARE
+    next_seq INT;
+    tanggal_str TEXT;
+BEGIN
+    IF NEW.kode_transaksi IS NULL OR NEW.kode_transaksi = '' THEN
+        tanggal_str := TO_CHAR(COALESCE(NEW.tanggal_transaksi, CURRENT_DATE), 'YYYYMMDD');
+        SELECT COALESCE(MAX(
+            (REGEXP_MATCH(kode_transaksi, 'TRX-' || tanggal_str || '-(\d+)'))[1]::INT
+        ), 0) + 1
+        INTO next_seq
+        FROM public.transaksi
+        WHERE kode_transaksi LIKE 'TRX-' || tanggal_str || '-%';
+
+        NEW.kode_transaksi := 'TRX-' || tanggal_str || '-' || LPAD(next_seq::TEXT, 4, '0');
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS trg_generate_kode_transaksi ON public.transaksi;
+CREATE TRIGGER trg_generate_kode_transaksi
+    BEFORE INSERT ON public.transaksi
+    FOR EACH ROW EXECUTE PROCEDURE public.generate_kode_transaksi();
+
+-- Detail item transaksi per jenis buah dengan potongan berat
+CREATE TABLE IF NOT EXISTS public.transaksi_item (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    transaksi_id UUID NOT NULL REFERENCES public.transaksi(id) ON DELETE CASCADE,
+    jenis_buah_id SMALLINT NOT NULL REFERENCES public.jenis_buah(id),
+    harga_per_kg NUMERIC(12,2) NOT NULL CHECK (harga_per_kg &gt;= 0),
+    berat_kotor_kg NUMERIC(10,2) NOT NULL CHECK (berat_kotor_kg &gt; 0),
+    persentase_potongan NUMERIC(5,2) NOT NULL DEFAULT 0 CHECK (persentase_potongan &gt;= 0 AND persentase_potongan &lt;= 100),
+    berat_bersih_kg NUMERIC(10,2) GENERATED ALWAYS AS (ROUND(berat_kotor_kg * (1 - persentase_potongan / 100), 2)) STORED,
+    nilai_potongan_rp NUMERIC(14,2) GENERATED ALWAYS AS (ROUND(harga_per_kg * berat_kotor_kg * (persentase_potongan / 100), 2)) STORED,
+    subtotal NUMERIC(14,2) GENERATED ALWAYS AS (ROUND(harga_per_kg * berat_kotor_kg * (1 - persentase_potongan / 100), 2)) STORED,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    UNIQUE (transaksi_id, jenis_buah_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_item_transaksi ON public.transaksi_item (transaksi_id);
+
+-- ==============================================================================
+-- 8. TABEL PENJUALAN KE PABRIK (PKS - Alur 2 Fase)
+-- ==============================================================================
+CREATE TABLE IF NOT EXISTS public.pengiriman_pabrik (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    kode_pengiriman TEXT NOT NULL UNIQUE,
+    pabrik_id UUID NOT NULL REFERENCES public.pabrik(id),
+    plat_nomor TEXT NOT NULL,
+    nama_sopir TEXT NOT NULL,
+    tanggal_kirim DATE NOT NULL DEFAULT CURRENT_DATE,
+
+    -- Fase 1: Data Pengiriman dari Ramp
+    berat_dikirim_kg NUMERIC(10,2) NOT NULL CHECK (berat_dikirim_kg &gt; 0),
+
+    -- Fase 2: Hasil Timbangan &amp; Verifikasi PKS (Nullable di awal)
+    berat_sampai_kg NUMERIC(10,2) CHECK (berat_sampai_kg IS NULL OR berat_sampai_kg &gt; 0),
+    berat_ditolak_kg NUMERIC(10,2) CHECK (berat_ditolak_kg IS NULL OR berat_ditolak_kg &gt;= 0),
+    persentase_potongan_pabrik NUMERIC(5,2) CHECK (persentase_potongan_pabrik IS NULL OR (persentase_potongan_pabrik &gt;= 0 AND persentase_potongan_pabrik &lt;= 100)),
+    harga_jual_per_kg NUMERIC(12,2) CHECK (harga_jual_per_kg IS NULL OR harga_jual_per_kg &gt;= 0),
+    potongan_lainnya_rp NUMERIC(14,2) CHECK (potongan_lainnya_rp IS NULL OR potongan_lainnya_rp &gt;= 0),
+    potongan_sortasi_per_kg NUMERIC(12,2) CHECK (potongan_sortasi_per_kg IS NULL OR potongan_sortasi_per_kg &gt;= 0),
+
+    -- Kolom Kalkulasi Otomatis (Generated Columns)
+    berat_diterima_kg NUMERIC(10,2) GENERATED ALWAYS AS (
+        ROUND(berat_sampai_kg - berat_ditolak_kg, 2)
+    ) STORED,
+
+    berat_bersih_kg NUMERIC(10,2) GENERATED ALWAYS AS (
+        ROUND((berat_sampai_kg - berat_ditolak_kg) * (1 - persentase_potongan_pabrik / 100), 2)
+    ) STORED,
+
+    susut_buah_kg NUMERIC(10,2) GENERATED ALWAYS AS (
+        ROUND(berat_dikirim_kg - berat_sampai_kg, 2)
+    ) STORED,
+
+    nilai_potongan_rp NUMERIC(14,2) GENERATED ALWAYS AS (
+        ROUND(harga_jual_per_kg * (berat_sampai_kg - berat_ditolak_kg) * persentase_potongan_pabrik / 100, 2)
+    ) STORED,
+
+    nilai_potongan_sortasi_rp NUMERIC(14,2) GENERATED ALWAYS AS (
+        ROUND(COALESCE(potongan_sortasi_per_kg, 0) * berat_sampai_kg, 2)
+    ) STORED,
+
+    total_nilai_jual NUMERIC(14,2) GENERATED ALWAYS AS (
+        ROUND(
+            harga_jual_per_kg * (berat_sampai_kg - berat_ditolak_kg) * (1 - persentase_potongan_pabrik / 100)
+            - COALESCE(potongan_lainnya_rp, 0)
+            - ROUND(COALESCE(potongan_sortasi_per_kg, 0) * berat_sampai_kg, 2)
+        , 2)
+    ) STORED,
+
+    status TEXT NOT NULL DEFAULT 'berangkat' CHECK (status IN ('berangkat', 'selesai', 'dibatalkan')),
+    catatan TEXT,
+    created_by UUID REFERENCES public.profiles(id),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT pengiriman_pabrik_ditolak_lte_sampai_check
+        CHECK (berat_sampai_kg IS NULL OR berat_ditolak_kg IS NULL OR berat_ditolak_kg &lt;= berat_sampai_kg)
+);
+
+CREATE INDEX IF NOT EXISTS idx_pengiriman_tanggal ON public.pengiriman_pabrik (tanggal_kirim DESC);
+CREATE INDEX IF NOT EXISTS idx_pengiriman_pabrik ON public.pengiriman_pabrik (pabrik_id);
+CREATE INDEX IF NOT EXISTS idx_pengiriman_status ON public.pengiriman_pabrik (status);
+
+DROP TRIGGER IF EXISTS trg_pengiriman_updated_at ON public.pengiriman_pabrik;
+CREATE TRIGGER trg_pengiriman_updated_at
+    BEFORE UPDATE ON public.pengiriman_pabrik
+    FOR EACH ROW EXECUTE PROCEDURE public.set_updated_at();
+
+-- Trigger Auto-generate kode pengiriman KRM-YYYYMMDD-0001
+CREATE OR REPLACE FUNCTION public.generate_kode_pengiriman()
+RETURNS TRIGGER AS $$
+DECLARE
+    next_seq INT;
+    tanggal_str TEXT;
+BEGIN
+    IF NEW.kode_pengiriman IS NULL OR NEW.kode_pengiriman = '' THEN
+        tanggal_str := TO_CHAR(COALESCE(NEW.tanggal_kirim, CURRENT_DATE), 'YYYYMMDD');
+        SELECT COALESCE(MAX(
+            (REGEXP_MATCH(kode_pengiriman, 'KRM-' || tanggal_str || '-(\d+)'))[1]::INT
+        ), 0) + 1
+        INTO next_seq
+        FROM public.pengiriman_pabrik
+        WHERE kode_pengiriman LIKE 'KRM-' || tanggal_str || '-%';
+
+        NEW.kode_pengiriman := 'KRM-' || tanggal_str || '-' || LPAD(next_seq::TEXT, 4, '0');
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS trg_generate_kode_pengiriman ON public.pengiriman_pabrik;
+CREATE TRIGGER trg_generate_kode_pengiriman
+    BEFORE INSERT ON public.pengiriman_pabrik
+    FOR EACH ROW EXECUTE PROCEDURE public.generate_kode_pengiriman();
+
+-- ==============================================================================
+-- 9. TABEL PENGELUARAN OPERASIONAL
+-- ==============================================================================
+CREATE TABLE IF NOT EXISTS public.pengeluaran (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    tanggal_pengeluaran DATE NOT NULL DEFAULT CURRENT_DATE,
+    jenis_pengeluaran_id SMALLINT NOT NULL REFERENCES public.jenis_pengeluaran(id),
+    keterangan TEXT,
+    nominal NUMERIC(14,2) NOT NULL CHECK (nominal &gt; 0),
+    metode_pembayaran TEXT NOT NULL DEFAULT 'tunai' CHECK (metode_pembayaran IN ('tunai', 'non_tunai')),
+    created_by UUID REFERENCES public.profiles(id),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_pengeluaran_tanggal ON public.pengeluaran (tanggal_pengeluaran DESC);
+CREATE INDEX IF NOT EXISTS idx_pengeluaran_metode_pembayaran ON public.pengeluaran (metode_pembayaran);
+
+DROP TRIGGER IF EXISTS trg_pengeluaran_updated_at ON public.pengeluaran;
+CREATE TRIGGER trg_pengeluaran_updated_at
+    BEFORE UPDATE ON public.pengeluaran
+    FOR EACH ROW EXECUTE PROCEDURE public.set_updated_at();
+
+-- ==============================================================================
+-- 10. TABEL MODAL &amp; SALDO (DANA KAS RAMP)
+-- ==============================================================================
+CREATE TABLE IF NOT EXISTS public.topup_saldo (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    tanggal DATE NOT NULL DEFAULT CURRENT_DATE,
+    nominal NUMERIC(14,2) NOT NULL CHECK (nominal &gt; 0),
+    keterangan TEXT,
+    created_by UUID REFERENCES public.profiles(id),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_topup_saldo_tanggal ON public.topup_saldo (tanggal DESC);
+
+-- ==============================================================================
+-- 11. VIEWS AGREGASI, ANALITIK, &amp; LAPORAN (WITH security_invoker = true)
+-- ==============================================================================
+
+-- Drop views terdahulu secara berurutan agar clean pada instalasi baru
+DROP VIEW IF EXISTS public.v_laba_bersih_harian CASCADE;
+DROP VIEW IF EXISTS public.v_margin_harian CASCADE;
+DROP VIEW IF EXISTS public.v_breakdown_pabrik CASCADE;
+DROP VIEW IF EXISTS public.v_pengiriman_harian CASCADE;
+DROP VIEW IF EXISTS public.v_pengiriman_ringkasan CASCADE;
+DROP VIEW IF EXISTS public.v_pengeluaran_harian CASCADE;
+DROP VIEW IF EXISTS public.v_breakdown_jenis_pengeluaran CASCADE;
+DROP VIEW IF EXISTS public.v_transaksi_non_tunai_harian CASCADE;
+DROP VIEW IF EXISTS public.v_saldo_ringkasan CASCADE;
+DROP VIEW IF EXISTS public.v_breakdown_jenis_buah CASCADE;
+DROP VIEW IF EXISTS public.v_transaksi_harian CASCADE;
+DROP VIEW IF EXISTS public.v_transaksi_ringkasan CASCADE;
+
+-- 1. Ringkasan per transaksi pembelian
+CREATE VIEW public.v_transaksi_ringkasan WITH (security_invoker = true) AS
+SELECT
+    t.id,
+    t.kode_transaksi,
+    t.tanggal_transaksi,
+    t.status,
+    p.id AS penjual_id,
+    p.nama AS nama_penjual,
+    COALESCE(SUM(ti.berat_kotor_kg), 0)::NUMERIC(10,2) AS total_berat_kotor_kg,
+    COALESCE(SUM(ti.berat_bersih_kg), 0)::NUMERIC(10,2) AS total_berat_bersih_kg,
+    COALESCE(SUM(ti.nilai_potongan_rp), 0)::NUMERIC(14,2) AS total_potongan_rp,
+    COALESCE(SUM(ti.subtotal), 0)::NUMERIC(14,2) AS total_nilai,
+    t.created_at,
+    t.jenis_pembayaran,
+    t.catatan,
+    t.alasan_pembatalan,
+    t.created_by,
+    t.updated_at
+FROM public.transaksi t
+JOIN public.penjual p ON p.id = t.penjual_id
+LEFT JOIN public.transaksi_item ti ON ti.transaksi_id = t.id
+GROUP BY
+    t.id, t.kode_transaksi, t.tanggal_transaksi, t.status,
+    p.id, p.nama, t.created_at, t.jenis_pembayaran,
+    t.catatan, t.alasan_pembatalan, t.created_by, t.updated_at;
+
+-- 2. Tren pembelian harian
+CREATE VIEW public.v_transaksi_harian WITH (security_invoker = true) AS
+SELECT
+    tanggal_transaksi,
+    COUNT(DISTINCT id)::INT AS jumlah_transaksi,
+    SUM(total_berat_kotor_kg)::NUMERIC(10,2) AS total_berat_kotor_kg,
+    SUM(total_berat_bersih_kg)::NUMERIC(10,2) AS total_berat_bersih_kg,
+    SUM(total_potongan_rp)::NUMERIC(14,2) AS total_potongan_rp,
+    SUM(total_nilai)::NUMERIC(14,2) AS total_nilai
+FROM public.v_transaksi_ringkasan
+WHERE status = 'selesai'
+GROUP BY tanggal_transaksi
+ORDER BY tanggal_transaksi;
+
+-- 3. Breakdown jenis buah harian
+CREATE VIEW public.v_breakdown_jenis_buah WITH (security_invoker = true) AS
+SELECT
+    jb.nama AS jenis_buah,
+    DATE_TRUNC('day', t.tanggal_transaksi)::DATE AS tanggal,
+    SUM(ti.berat_kotor_kg)::NUMERIC(10,2) AS total_berat_kotor_kg,
+    SUM(ti.berat_bersih_kg)::NUMERIC(10,2) AS total_berat_bersih_kg,
+    SUM(ti.subtotal)::NUMERIC(14,2) AS total_nilai
+FROM public.transaksi_item ti
+JOIN public.transaksi t ON t.id = ti.transaksi_id
+JOIN public.jenis_buah jb ON jb.id = ti.jenis_buah_id
+WHERE t.status = 'selesai'
+GROUP BY jb.nama, DATE_TRUNC('day', t.tanggal_transaksi)::DATE;
+
+-- 4. Ringkasan pengiriman ke pabrik
+CREATE VIEW public.v_pengiriman_ringkasan WITH (security_invoker = true) AS
+SELECT
+    pp.id,
+    pp.kode_pengiriman,
+    pp.tanggal_kirim,
+    pp.status,
+    pb.id AS pabrik_id,
+    pb.nama AS nama_pabrik,
+    pp.plat_nomor,
+    pp.nama_sopir,
+    pp.berat_dikirim_kg,
+    pp.berat_sampai_kg,
+    pp.berat_ditolak_kg,
+    pp.berat_diterima_kg,
+    pp.persentase_potongan_pabrik,
+    pp.berat_bersih_kg,
+    pp.susut_buah_kg,
+    pp.harga_jual_per_kg,
+    pp.nilai_potongan_rp,
+    pp.potongan_lainnya_rp,
+    pp.potongan_sortasi_per_kg,
+    pp.nilai_potongan_sortasi_rp,
+    pp.total_nilai_jual,
+    pp.created_at
+FROM public.pengiriman_pabrik pp
+JOIN public.pabrik pb ON pb.id = pp.pabrik_id;
+
+-- 5. Agregasi penjualan pabrik harian
+CREATE VIEW public.v_pengiriman_harian WITH (security_invoker = true) AS
+SELECT
+    tanggal_kirim,
+    COUNT(DISTINCT id)::INT AS jumlah_pengiriman,
+    SUM(berat_dikirim_kg)::NUMERIC(10,2) AS total_berat_dikirim_kg,
+    SUM(berat_ditolak_kg)::NUMERIC(10,2) AS total_berat_ditolak_kg,
+    SUM(berat_bersih_kg)::NUMERIC(10,2) AS total_berat_bersih_kg,
+    SUM(susut_buah_kg)::NUMERIC(10,2) AS total_susut_buah_kg,
+    SUM(nilai_potongan_rp)::NUMERIC(14,2) AS total_potongan_rp,
+    SUM(total_nilai_jual)::NUMERIC(14,2) AS total_nilai_jual
+FROM public.v_pengiriman_ringkasan
+WHERE status = 'selesai'
+GROUP BY tanggal_kirim
+ORDER BY tanggal_kirim;
+
+-- 6. Breakdown penjualan per pabrik
+CREATE VIEW public.v_breakdown_pabrik WITH (security_invoker = true) AS
+SELECT
+    pb.nama AS nama_pabrik,
+    DATE_TRUNC('day', pp.tanggal_kirim)::DATE AS tanggal,
+    SUM(pp.berat_dikirim_kg)::NUMERIC(10,2) AS total_berat_dikirim_kg,
+    SUM(pp.berat_dikirim_kg)::NUMERIC(10,2) AS total_berat_kotor_kg,
+    SUM(pp.berat_bersih_kg)::NUMERIC(10,2) AS total_berat_bersih_kg,
+    SUM(pp.total_nilai_jual)::NUMERIC(14,2) AS total_nilai_jual
+FROM public.pengiriman_pabrik pp
+JOIN public.pabrik pb ON pb.id = pp.pabrik_id
+WHERE pp.status = 'selesai'
+GROUP BY pb.nama, DATE_TRUNC('day', pp.tanggal_kirim)::DATE;
+
+-- 7. Margin kotor harian (Penjualan Pabrik - Pembelian Petani)
+CREATE VIEW public.v_margin_harian WITH (security_invoker = true) AS
+SELECT
+    COALESCE(t.tanggal_transaksi, p.tanggal_kirim) AS tanggal,
+    COALESCE(t.total_nilai, 0)::NUMERIC(14,2) AS total_pembelian,
+    COALESCE(p.total_nilai_jual, 0)::NUMERIC(14,2) AS total_penjualan,
+    (COALESCE(p.total_nilai_jual, 0) - COALESCE(t.total_nilai, 0))::NUMERIC(14,2) AS margin
+FROM public.v_transaksi_harian t
+FULL OUTER JOIN public.v_pengiriman_harian p ON p.tanggal_kirim = t.tanggal_transaksi
+ORDER BY tanggal;
+
+-- 8. Pengeluaran operasional harian
+CREATE VIEW public.v_pengeluaran_harian WITH (security_invoker = true) AS
+SELECT
+    tanggal_pengeluaran AS tanggal,
+    COALESCE(SUM(nominal), 0)::NUMERIC(14,2) AS total_pengeluaran,
+    COUNT(*)::INT AS jumlah_transaksi_pengeluaran
+FROM public.pengeluaran
+GROUP BY tanggal_pengeluaran;
+
+-- 9. Breakdown pengeluaran per kategori
+CREATE VIEW public.v_breakdown_jenis_pengeluaran WITH (security_invoker = true) AS
+SELECT
+    jp.nama AS jenis_pengeluaran,
+    p.tanggal_pengeluaran AS tanggal,
+    COALESCE(SUM(p.nominal), 0)::NUMERIC(14,2) AS total_nominal
+FROM public.pengeluaran p
+JOIN public.jenis_pengeluaran jp ON jp.id = p.jenis_pengeluaran_id
+GROUP BY jp.nama, p.tanggal_pengeluaran;
+
+-- 10. Laba bersih harian (Margin Kotor - Total Pengeluaran)
+CREATE VIEW public.v_laba_bersih_harian WITH (security_invoker = true) AS
+SELECT
+    COALESCE(m.tanggal, p.tanggal) AS tanggal,
+    COALESCE(m.total_pembelian, 0)::NUMERIC(14,2) AS total_pembelian,
+    COALESCE(m.total_penjualan, 0)::NUMERIC(14,2) AS total_penjualan,
+    COALESCE(m.margin, 0)::NUMERIC(14,2) AS margin,
+    COALESCE(p.total_pengeluaran, 0)::NUMERIC(14,2) AS total_pengeluaran,
+    (COALESCE(m.margin, 0) - COALESCE(p.total_pengeluaran, 0))::NUMERIC(14,2) AS laba_bersih
+FROM public.v_margin_harian m
+FULL OUTER JOIN public.v_pengeluaran_harian p ON m.tanggal = p.tanggal;
+
+-- 11. Ringkasan saldo dana modal kas ramp (Pemakaian HANYA dari transaksi Tunai)
+CREATE VIEW public.v_saldo_ringkasan WITH (security_invoker = true) AS
+SELECT
+    (SELECT COALESCE(SUM(nominal), 0)::NUMERIC(14,2) FROM public.topup_saldo) AS total_topup,
+    (SELECT COALESCE(SUM(total_nilai), 0)::NUMERIC(14,2)
+       FROM public.v_transaksi_ringkasan
+       WHERE status = 'selesai' AND jenis_pembayaran = 'tunai') AS total_pemakaian,
+    (SELECT COALESCE(SUM(nominal), 0)::NUMERIC(14,2) FROM public.topup_saldo)
+      - (SELECT COALESCE(SUM(total_nilai), 0)::NUMERIC(14,2)
+           FROM public.v_transaksi_ringkasan
+           WHERE status = 'selesai' AND jenis_pembayaran = 'tunai') AS sisa_saldo;
+
+-- 12. Rekap harian transaksi non-tunai (Transfer)
+CREATE VIEW public.v_transaksi_non_tunai_harian WITH (security_invoker = true) AS
+SELECT
+    tanggal_transaksi AS tanggal,
+    COUNT(DISTINCT id)::INT AS jumlah_transaksi,
+    SUM(total_nilai)::NUMERIC(14,2) AS total_nilai
+FROM public.v_transaksi_ringkasan
+WHERE status = 'selesai' AND jenis_pembayaran = 'non_tunai'
+GROUP BY tanggal_transaksi
+ORDER BY tanggal_transaksi;
+
+-- ==============================================================================
+-- 12. ROW LEVEL SECURITY (RLS) POLICIES
+-- ==============================================================================
+ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.penjual ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.jenis_buah ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.pabrik ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.pengiriman_pabrik ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.jenis_pengeluaran ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.pengeluaran ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.topup_saldo ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.transaksi ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.transaksi_item ENABLE ROW LEVEL SECURITY;
+
+-- Profiles
+DROP POLICY IF EXISTS "authenticated read profiles" ON public.profiles;
+CREATE POLICY "authenticated read profiles" ON public.profiles
+    FOR SELECT TO authenticated USING (TRUE);
+
+DROP POLICY IF EXISTS "authenticated insert own profile" ON public.profiles;
+CREATE POLICY "authenticated insert own profile" ON public.profiles
+    FOR INSERT TO authenticated
+    WITH CHECK (id = auth.uid() AND role = 'kasir');
+
+-- Penjual
+DROP POLICY IF EXISTS "authenticated all penjual" ON public.penjual;
+CREATE POLICY "authenticated all penjual" ON public.penjual
+    FOR ALL TO authenticated USING (TRUE) WITH CHECK (TRUE);
+
+-- Jenis Buah (Baca: semua user login; Kelola: khusus Admin)
+DROP POLICY IF EXISTS "authenticated read jenis_buah" ON public.jenis_buah;
+CREATE POLICY "authenticated read jenis_buah" ON public.jenis_buah
+    FOR SELECT TO authenticated USING (TRUE);
+
+DROP POLICY IF EXISTS "admin manage jenis_buah" ON public.jenis_buah;
+CREATE POLICY "admin manage jenis_buah" ON public.jenis_buah
+    FOR INSERT TO authenticated WITH CHECK (
+        EXISTS (SELECT 1 FROM public.profiles WHERE id = auth.uid() AND role = 'admin')
+    );
+
+DROP POLICY IF EXISTS "admin update jenis_buah" ON public.jenis_buah;
+CREATE POLICY "admin update jenis_buah" ON public.jenis_buah
+    FOR UPDATE TO authenticated USING (
+        EXISTS (SELECT 1 FROM public.profiles WHERE id = auth.uid() AND role = 'admin')
+    );
+
+-- Pabrik
+DROP POLICY IF EXISTS "authenticated read pabrik" ON public.pabrik;
+CREATE POLICY "authenticated read pabrik" ON public.pabrik
+    FOR SELECT TO authenticated USING (TRUE);
+
+DROP POLICY IF EXISTS "authenticated write pabrik" ON public.pabrik;
+CREATE POLICY "authenticated write pabrik" ON public.pabrik
+    FOR INSERT TO authenticated WITH CHECK (TRUE);
+
+DROP POLICY IF EXISTS "authenticated update pabrik" ON public.pabrik;
+CREATE POLICY "authenticated update pabrik" ON public.pabrik
+    FOR UPDATE TO authenticated USING (TRUE);
+
+-- Pengiriman Pabrik
+DROP POLICY IF EXISTS "authenticated all pengiriman_pabrik" ON public.pengiriman_pabrik;
+CREATE POLICY "authenticated all pengiriman_pabrik" ON public.pengiriman_pabrik
+    FOR ALL TO authenticated USING (TRUE) WITH CHECK (TRUE);
+
+-- Jenis Pengeluaran (Baca: semua user login; Kelola: khusus Admin)
+DROP POLICY IF EXISTS "authenticated read jenis_pengeluaran" ON public.jenis_pengeluaran;
+CREATE POLICY "authenticated read jenis_pengeluaran" ON public.jenis_pengeluaran
+    FOR SELECT TO authenticated USING (TRUE);
+
+DROP POLICY IF EXISTS "admin manage jenis_pengeluaran" ON public.jenis_pengeluaran;
+CREATE POLICY "admin manage jenis_pengeluaran" ON public.jenis_pengeluaran
+    FOR INSERT TO authenticated WITH CHECK (
+        EXISTS (SELECT 1 FROM public.profiles WHERE id = auth.uid() AND role = 'admin')
+    );
+
+DROP POLICY IF EXISTS "admin update jenis_pengeluaran" ON public.jenis_pengeluaran;
+CREATE POLICY "admin update jenis_pengeluaran" ON public.jenis_pengeluaran
+    FOR UPDATE TO authenticated USING (
+        EXISTS (SELECT 1 FROM public.profiles WHERE id = auth.uid() AND role = 'admin')
+    );
+
+-- Pengeluaran
+DROP POLICY IF EXISTS "authenticated all pengeluaran" ON public.pengeluaran;
+CREATE POLICY "authenticated all pengeluaran" ON public.pengeluaran
+    FOR ALL TO authenticated USING (TRUE) WITH CHECK (TRUE);
+
+-- Topup Saldo (Admin Only)
+DROP POLICY IF EXISTS "admin read topup_saldo" ON public.topup_saldo;
+CREATE POLICY "admin read topup_saldo" ON public.topup_saldo
+    FOR SELECT TO authenticated USING (
+        EXISTS (SELECT 1 FROM public.profiles WHERE id = auth.uid() AND role = 'admin')
+    );
+
+DROP POLICY IF EXISTS "admin insert topup_saldo" ON public.topup_saldo;
+CREATE POLICY "admin insert topup_saldo" ON public.topup_saldo
+    FOR INSERT TO authenticated WITH CHECK (
+        EXISTS (SELECT 1 FROM public.profiles WHERE id = auth.uid() AND role = 'admin')
+    );
+
+DROP POLICY IF EXISTS "admin update topup_saldo" ON public.topup_saldo;
+CREATE POLICY "admin update topup_saldo" ON public.topup_saldo
+    FOR UPDATE TO authenticated USING (
+        EXISTS (SELECT 1 FROM public.profiles WHERE id = auth.uid() AND role = 'admin')
+    );
+
+DROP POLICY IF EXISTS "admin delete topup_saldo" ON public.topup_saldo;
+CREATE POLICY "admin delete topup_saldo" ON public.topup_saldo
+    FOR DELETE TO authenticated USING (
+        EXISTS (SELECT 1 FROM public.profiles WHERE id = auth.uid() AND role = 'admin')
+    );
+
+-- Transaksi &amp; Transaksi Item (Tanpa hard-DELETE pada transaksi; Admin &amp; Kasir boleh void/UPDATE)
+DROP POLICY IF EXISTS "authenticated all transaksi" ON public.transaksi;
+DROP POLICY IF EXISTS "authenticated select transaksi" ON public.transaksi;
+DROP POLICY IF EXISTS "authenticated insert transaksi" ON public.transaksi;
+DROP POLICY IF EXISTS "authenticated update transaksi" ON public.transaksi;
+
+CREATE POLICY "authenticated select transaksi" ON public.transaksi
+    FOR SELECT TO authenticated USING (TRUE);
+
+CREATE POLICY "authenticated insert transaksi" ON public.transaksi
+    FOR INSERT TO authenticated WITH CHECK (TRUE);
+
+CREATE POLICY "authenticated update transaksi" ON public.transaksi
+    FOR UPDATE TO authenticated USING (TRUE) WITH CHECK (TRUE);
+
+DROP POLICY IF EXISTS "authenticated all transaksi_item" ON public.transaksi_item;
+CREATE POLICY "authenticated all transaksi_item" ON public.transaksi_item
+    FOR ALL TO authenticated USING (TRUE) WITH CHECK (TRUE);
+
+-- ==============================================================================
+-- 13. HAK AKSES API POSTGREST (GRANTS)
+-- ==============================================================================
+REVOKE SELECT ON ALL TABLES IN SCHEMA public FROM anon;
+REVOKE SELECT ON ALL SEQUENCES IN SCHEMA public FROM anon;
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO authenticated;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO authenticated;
+GRANT EXECUTE ON ALL ROUTINES IN SCHEMA public TO authenticated;
+
+-- Refresh cache schema PostgREST Supabase
+NOTIFY pgrst, 'reload schema';
+
+COMMIT;
+</code></pre>
+      </div>
+
+      <div class="guide-callout ok reveal">
+        <strong>Indikator Berhasil di Supabase:</strong> Setelah menekan tombol <code>Run</code> pada SQL Editor, pastikan panel bawah menampilkan pesan <code>Success. No rows returned</code>. Data master awal seperti jenis buah (<em>Tandan Besar, Tandan Kecil, Berondolan</em>) dan 5 kategori pengeluaran standar otomatis terisi.
+      </div>
+    </section>
+
+    <!-- ============================================================
+         BAGIAN 4: MENGHUBUNGKAN APLIKASI & AKTIVASI ADMIN PERTAMA
+         ============================================================ -->
+    <section class="container guide-section" id="koneksi-admin">
+      <div class="section-head" style="margin-bottom:28px;">
+        <span class="guide-section-num reveal" data-i18n="guide.s4.num">Bagian 4 dari 6</span>
+        <h2 class="reveal d1" data-i18n="guide.s4.title">Menghubungkan Aplikasi &amp; Aktivasi Akun Admin Pertama</h2>
+        <p class="lead reveal d2" data-i18n="guide.s4.sub">Sambungkan aplikasi RamSawit ke database Supabase Anda dan angkat akun pemilik menjadi Admin.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step-num">01</div>
+          <h3 data-i18n="guide.s4.1t">Setup Organisasi &amp; Database</h3>
+          <p data-i18n="guide.s4.1d">Buka aplikasi RamSawit. Di halaman Login, klik "Setup Organisasi &amp; Database", isi Nama Organisasi, Project URL, dan Anon Key, klik "Uji Koneksi", lalu klik "Simpan".</p>
+        </div>
+
+        <div class="step reveal d1">
+          <div class="step-num">02</div>
+          <h3 data-i18n="guide.s4.2t">Daftar Akun Pertama di Aplikasi</h3>
+          <p data-i18n="guide.s4.2d">Pilih tab "Daftar" pada halaman Login, lalu daftarkan email &amp; password Anda. Demi keamanan, setiap akun baru otomatis terdaftar dengan peran awal "kasir".</p>
+        </div>
+
+        <div class="step reveal d2">
+          <div class="step-num">03</div>
+          <h3 data-i18n="guide.s4.3t">Promosikan Menjadi Admin</h3>
+          <p data-i18n="guide.s4.3d">Jalankan query 1 baris di bawah ini pada SQL Editor Supabase (ganti dengan email Anda), lalu Logout &amp; Login ulang di aplikasi agar akses penuh Admin aktif.</p>
+        </div>
+      </div>
+
+      <!-- 1-Line Admin Activation SQL Box -->
+      <div class="sql-code-box reveal" style="margin-top:24px;">
+        <div class="sql-toolbar">
+          <div class="sql-file-meta">
+            <span class="sql-filename">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span data-i18n="guide.admin.label">Query Aktivasi Role Admin Pertama (Supabase SQL Editor)</span>
+            </span>
+          </div>
+          <div class="sql-actions">
+            <button type="button" class="sql-copy-btn" data-copy-target="adminPromoteSqlCode">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span data-copy-label data-i18n="guide.admin.copy">Salin Query Admin</span>
+            </button>
+          </div>
+        </div>
+        <pre class="sql-pre sql-pre-compact"><code id="adminPromoteSqlCode">UPDATE public.profiles
+SET role = 'admin'
+WHERE id = (SELECT id FROM auth.users WHERE email = 'email-anda@contoh.com');</code></pre>
+      </div>
+
+      <div class="guide-callout reveal" data-i18n="guide.s4.note">
+        Tips Multi-Perangkat &amp; Karyawan: Untuk HP/PC kasir lainnya, cukup masukkan URL &amp; Anon Key yang sama pada menu Setup Organisasi, lalu daftarkan akun kasir lewat tab "Daftar" tanpa perlu menjalankan SQL lagi.
+      </div>
+    </section>
+
+    <!-- ============================================================
+         BAGIAN 5: PANDUAN LENGKAP PEMAKAIAN APLIKASI (7 ALUR HARIAN)
+         ============================================================ -->
+    <section class="container guide-section no-border" id="cara-pakai">
+      <div class="section-head" style="margin-bottom:32px;">
+        <span class="guide-section-num reveal" data-i18n="guide.s5.num">Bagian 5 dari 6</span>
+        <h2 class="reveal d1" data-i18n="guide.s5.title">Panduan Lengkap Pemakaian Aplikasi (Operasional Harian)</h2>
+        <p class="lead reveal d2" data-i18n="guide.s5.sub">Tujuh alur kerja terpadu untuk menjalankan operasional ram timbangan kelapa sawit secara rapi dan siap audit.</p>
+      </div>
+
+      <div class="ops-grid">
+        <!-- Workflow 1 -->
+        <article class="ops-card reveal">
+          <div class="ops-card-head">
+            <div class="ops-title-wrap">
+              <span class="ops-num">01</span>
+              <h3>Persiapan Data Master (Penjual, Pabrik PKS &amp; Kategori Biaya)</h3>
+            </div>
+            <span class="ops-role-tag">Admin &amp; Kasir</span>
+          </div>
+          <p>Sebelum mencatat penimbangan harian, lengkapi daftar mitra petani dan tujuan pengiriman pabrik agar proses input kasir berlangsung dalam hitungan detik.</p>
+          <ul class="ops-list">
+            <li><strong>Master Penjual / Petani:</strong> Buka menu <code>Penjual</code> → klik <strong>Tambah Penjual</strong>. Catat nama petani/pengepul, nomor telepon/WA, alamat kebun, dan catatan khusus. Tersedia fitur pencarian instan berdasarkan nama atau nomor telepon.</li>
+            <li><strong>Master Pabrik (PKS):</strong> Buka menu <code>Pabrik</code> → daftarkan nama PKS tujuan pengiriman, alamat lokasi pabrik, serta kontak PIC timbangan pabrik.</li>
+            <li><strong>Master Jenis Buah &amp; Kategori Pengeluaran (Khusus Admin):</strong> Database sudah menyediakan 3 mutu standar (<em>Tandan Besar, Tandan Kecil, Berondolan</em>) serta 5 kategori pengeluaran (<em>BBM/Transportasi, Gaji/Upah, Perawatan Kendaraan, Operasional Kantor, Lain-lain</em>). Admin dapat menambah atau menonaktifkan kategori kapan saja.</li>
+          </ul>
+        </article>
+
+        <!-- Workflow 2 -->
+        <article class="ops-card reveal">
+          <div class="ops-card-head">
+            <div class="ops-title-wrap">
+              <span class="ops-num">02</span>
+              <h3>Kasir Pembelian TBS Multi-Item &amp; Pembatalan Nota (Void)</h3>
+            </div>
+            <span class="ops-role-tag">Admin &amp; Kasir</span>
+          </div>
+          <p>Catat transaksi pembelian buah kelapa sawit dari petani dengan presisi desimal tinggi tanpa risiko selisih pembulatan.</p>
+          <ul class="ops-list">
+            <li><strong>Input Multi-Item dalam Satu Nota:</strong> Buka <code>Transaksi → Tambah Transaksi</code>, pilih <strong>Penjual</strong>, lalu tambahkan 1 hingga 3 baris jenis buah sekaligus (<strong>Tandan Besar</strong>, <strong>Tandan Kecil</strong>, dan/atau <strong>Berondolan</strong>).</li>
+            <li><strong>Potongan Sortasi &amp; Harga per Kg:</strong> Masukkan <strong>Berat Kotor (kg)</strong>, <strong>Potongan (%)</strong>, dan <strong>Harga Beli / kg (Rp)</strong> pada tiap jenis buah. Aplikasi menampilkan pratinjau langsung <em>Berat Bersih</em>, <em>Nilai Potongan</em>, dan <em>Subtotal</em>, sedangkan angka final dijamin akurat oleh database.</li>
+            <li><strong>Metode Pembayaran Tunai vs Non-Tunai:</strong> Pilih <strong>Tunai</strong> jika dibayar dari uang kas meja timbangan (otomatis memotong Sisa Saldo Modal), atau pilih <strong>Non-Tunai</strong> jika dibayar via transfer rekening pemilik.</li>
+            <li><strong>Pembatalan / Void Nota dengan Alasan:</strong> Demi keamanan audit, nota transaksi tidak pernah dihapus permanen (<code>DELETE</code> diblokir). Jika terjadi salah input, buka <strong>Detail Transaksi</strong> → klik <strong>Batalkan Transaksi</strong> → wajib isi <strong>Alasan Pembatalan</strong>. Status berubah menjadi <code>Dibatalkan</code> tanpa merusak nomor urut nota maupun catatan asli.</li>
+          </ul>
+        </article>
+
+        <!-- Workflow 3 -->
+        <article class="ops-card reveal">
+          <div class="ops-card-head">
+            <div class="ops-title-wrap">
+              <span class="ops-num">03</span>
+              <h3>Penjualan ke Pabrik PKS — Alur Logistik 2 Fase</h3>
+            </div>
+            <span class="ops-role-tag">Admin &amp; Kasir</span>
+          </div>
+          <p>Dirancang mengikuti realita pengiriman TBS di lapangan: truk berangkat hari ini, sedangkan slip timbang dan potongan sortasi pabrik baru diterima beberapa jam kemudian atau keesokan harinya.</p>
+          <div class="ops-phase-grid">
+            <div class="ops-phase">
+              <h4>Fase 1 — Keberangkatan Truk dari RAM</h4>
+              <p>Buka menu <code>Pengiriman Pabrik → Kirim Baru</code>. Pilih <strong>Pabrik PKS</strong> tujuan, isi <strong>Plat Nomor Armada</strong>, <strong>Nama Sopir</strong>, tanggal kirim, dan <strong>Berat Dikirim RAM (kg)</strong>. Nota pengiriman otomatis berstatus <code>Berangkat</code> di tab <em>Belum Selesai</em>.</p>
+            </div>
+            <div class="ops-phase">
+              <h4>Fase 2 — Penyelesaian Slip Timbang PKS</h4>
+              <p>Saat sopir kembali membawa slip timbang pabrik, klik <strong>Selesaikan</strong> pada kiriman tersebut. Isi <strong>Berat Sampai (kg)</strong>, <strong>Berat Ditolak / Afkir (kg)</strong>, <strong>Potongan Wajib PKS (%)</strong>, <strong>Harga Jual / kg</strong>, serta opsional <strong>Potongan Sortasi (Rp/kg)</strong> dan <strong>Potongan Lainnya (Rp)</strong>.</p>
+            </div>
+          </div>
+          <ul class="ops-list">
+            <li><strong>Audit Susut Jalan Otomatis:</strong> Sistem langsung menghitung <strong>Susut Buah (<code>Berat Dikirim - Berat Sampai</code>)</strong>, <strong>Berat Diterima</strong>, <strong>Berat Bersih Akhir</strong>, rincian potongan rupiah, hingga <strong>Total Nilai Jual Bersih</strong>.</li>
+          </ul>
+        </article>
+
+        <!-- Workflow 4 -->
+        <article class="ops-card reveal">
+          <div class="ops-card-head">
+            <div class="ops-title-wrap">
+              <span class="ops-num">04</span>
+              <h3>Pengeluaran Operasional &amp; Manajemen Saldo Dana Modal</h3>
+            </div>
+            <span class="ops-role-tag">Pengeluaran: Semua · Saldo: Admin</span>
+          </div>
+          <p>Pisahkan pencatatan biaya operasional harian dengan pemantauan modal uang tunai di laci kasir ram.</p>
+          <ul class="ops-list">
+            <li><strong>Modul Pengeluaran Harian:</strong> Buka menu <code>Pengeluaran</code> untuk mencatat biaya solar/BBM armada, upah bongkar muat, konsumsi, atau perawatan timbangan. Pilih kategori, nominal, keterangan, serta metode pembayaran (<em>Tunai</em> atau <em>Non-Tunai</em>). Seluruh pengeluaran otomatis diperhitungkan dalam kalkulasi <strong>Laba Bersih</strong>.</li>
+            <li><strong>Modul Dana &amp; Saldo Modal (Khusus Admin):</strong> Pemilik/Admin menginput suntikan kas awal maupun penambahan dana melalui tombol <strong>Top-Up Saldo</strong>. Sistem secara real-time memotong <strong>Sisa Saldo Kas</strong> setiap kali terjadi pembelian TBS berstatus <strong>Tunai</strong>, lengkap dengan linimasa riwayat mutasi dan rekap transaksi Non-Tunai terpisah.</li>
+          </ul>
+        </article>
+
+        <!-- Workflow 5 -->
+        <article class="ops-card reveal">
+          <div class="ops-card-head">
+            <div class="ops-title-wrap">
+              <span class="ops-num">05</span>
+              <h3>Dashboard Real-Time, Laporan Pendapatan &amp; Ekspor Excel / PDF</h3>
+            </div>
+            <span class="ops-role-tag">Visibilitas Berbasis Peran</span>
+          </div>
+          <p>Seluruh metrik keuangan dihitung dari satu sumber kebenaran database dan disesuaikan dengan hak akses pengguna.</p>
+          <ul class="ops-list">
+            <li><strong>Tampilan Kasir vs Admin:</strong> Akun <strong>Kasir</strong> berfokus pada metrik operasional harian (tonase pembelian, jumlah nota, pengiriman aktif, dan transaksi terakhir). Akun <strong>Admin</strong> mendapatkan akses penuh ke kartu <strong>Margin Kotor</strong>, <strong>Laba Bersih (Margin − Pengeluaran)</strong>, grafik perbandingan pembelian vs penjualan PKS, breakdown komposisi pembayaran, serta halaman khusus <code>Laporan Pendapatan</code>.</li>
+            <li><strong>Ekspor Excel (.xlsx) &amp; PDF Siap Cetak:</strong> Setiap modul laporan menyediakan filter periode fleksibel dan ekspor 1-klik. File Excel menggunakan tipe sel angka murni (siap diolah ulang dengan rumus <code>SUM</code>/<code>PIVOT</code>), sedangkan file PDF diformat rapi untuk tanda tangan dan arsip pembukuan.</li>
+          </ul>
+        </article>
+
+        <!-- Workflow 6 -->
+        <article class="ops-card reveal">
+          <div class="ops-card-head">
+            <div class="ops-title-wrap">
+              <span class="ops-num">06</span>
+              <h3>AI Analytics Advisor (Asisten Analisis Bisnis Read-Only)</h3>
+            </div>
+            <span class="ops-role-tag">Fleksibel Multi-Provider LLM</span>
+          </div>
+          <p>Konsultasikan kesehatan bisnis ram sawit Anda menggunakan bahasa Indonesia sehari-hari berdasarkan data transaksi nyata di database Anda.</p>
+          <ul class="ops-list">
+            <li><strong>Konfigurasi Endpoint Mudah:</strong> Buka menu <code>AI Analytics</code> → klik tombol <strong>Pengaturan Endpoint</strong>. Pilih preset siap pakai: <strong>9Router</strong> (lokal PC atau jaringan LAN timbangan), <strong>Google Gemini API</strong>, <strong>Groq</strong>, <strong>OpenRouter</strong>, atau <strong>Ollama</strong> (100% lokal tanpa internet). API Key disimpan terenkripsi menggunakan <em>Secure Storage</em> perangkat.</li>
+            <li><strong>Contoh Pertanyaan Bisnis:</strong> Tanyakan <em>"Berapa total tonase pembelian dan laba bersih bulan ini?"</em>, <em>"Pabrik mana yang memberikan harga bersih terbaik?"</em>, atau <em>"Deteksi pengiriman dengan persentase susut jalan tertinggi"</em>.</li>
+            <li><strong>Aman &amp; Anti-Macet:</strong> AI bersifat <strong>100% Read-Only</strong> (tidak dapat menambah, mengubah, atau menghapus transaksi). Apabila koneksi internet atau endpoint LLM sedang tidak aktif, sistem otomatis beralih ke mesin kueri deterministik lokal sehingga tetap memberikan ringkasan angka akurat.</li>
+          </ul>
+        </article>
+
+        <!-- Workflow 7 -->
+        <article class="ops-card reveal">
+          <div class="ops-card-head">
+            <div class="ops-title-wrap">
+              <span class="ops-num">07</span>
+              <h3>Mode Offline-First &amp; Sinkronisasi Otomatis 2 Arah</h3>
+            </div>
+            <span class="ops-role-tag">SQLite Lokal + Cloud Sync</span>
+          </div>
+          <p>Lokasi kebun dan ram timbangan yang jauh dari sinyal seluler bukan penghalang. RamSawit menyimpan setiap input ke database lokal <strong>Drift (SQLite)</strong> terlebih dahulu, lalu menyinkronkannya ke Supabase setiap <strong>30 detik</strong> saat online.</p>
+          <div class="sync-states">
+            <div class="sync-state-item">
+              <span class="sync-dot ok"></span>
+              <div><strong>Tersinkron (Hijau):</strong> Seluruh data di perangkat sudah tersimpan aman di cloud Supabase dan sinkron antar-perangkat.</div>
+            </div>
+            <div class="sync-state-item">
+              <span class="sync-dot pending"></span>
+              <div><strong>Menunggu Sinkronisasi (Kuning):</strong> Menampilkan jumlah data lokal baru (<em>Pending</em>) yang siap dikirim otomatis begitu sinyal stabil, atau klik tombol <em>Sinkronkan</em> manual.</div>
+            </div>
+            <div class="sync-state-item">
+              <span class="sync-dot syncing"></span>
+              <div><strong>Menyinkronkan... (Biru):</strong> Mesin <code>SyncEngine</code> sedang mengirim mutasi baru dan menarik pembaruan dari perangkat lain di latar belakang.</div>
+            </div>
+            <div class="sync-state-item">
+              <span class="sync-dot offline"></span>
+              <div><strong>Mode Offline (Abu-abu):</strong> Perangkat tidak terhubung ke internet — kasir dapat terus mencatat transaksi tanpa gangguan sedikit pun.</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         BAGIAN 6: SEKSI PENUTUP CTA WHATSAPP
+         ============================================================ -->
+    <section class="container wa-cta-section" id="bantuan-wa">
+      <div class="wa-cta-card reveal">
+        <div class="wa-cta-copy">
+          <span class="wa-eyebrow" data-i18n="guide.wa.eyebrow">Layanan Setup Terima Beres</span>
+          <h2 data-i18n="guide.wa.title">Ingin langsung menggunakannya tanpa ribet? Hubungi saya</h2>
+          <p data-i18n="guide.wa.desc">Tidak ingin repot membuat akun Supabase, menjalankan script SQL, atau mengatur server AI sendiri? Saya siap membantu setup lengkap sampai aplikasi RamSawit langsung siap pakai di komputer timbangan dan HP Anda.</p>
+          <ul class="wa-perks">
+            <li data-i18n="guide.wa.p1">Setup Cloud Supabase &amp; Keamanan RLS</li>
+            <li data-i18n="guide.wa.p2">Konfigurasi PC Timbangan &amp; HP Owner</li>
+            <li data-i18n="guide.wa.p3">Pendampingan Operasional Awal</li>
+          </ul>
+        </div>
+        <div class="wa-cta-action">
+          <a
+            href="https://wa.me/6281374141166?text=Halo%2C%20saya%20tertarik%20menggunakan%20aplikasi%20RamSawit%20tanpa%20ribet%20(dibantu%20setup).%20Bisa%20dibantu%20info%20lebih%20lanjut%3F"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-whatsapp"
+          >
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+              <path d="M12.031 2c-5.516 0-9.999 4.486-9.999 10.002 0 1.765.46 3.489 1.335 5.01L2 22l5.118-1.341a9.957 9.957 0 0 0 4.91 1.292h.004c5.515 0 9.998-4.486 9.998-10.001 0-2.673-1.04-5.185-2.929-7.074A9.935 9.935 0 0 0 12.031 2zm5.822 14.303c-.246.693-1.432 1.325-1.988 1.409-.508.077-1.15.11-1.856-.115-.428-.136-.978-.318-1.682-.622-2.959-1.277-4.892-4.259-5.04-4.456-.147-.197-1.203-1.601-1.203-3.054 0-1.453.761-2.168 1.031-2.463.27-.296.589-.37.786-.37.196 0 .393.002.565.01.181.009.424-.069.663.507.246.591.835 2.045.909 2.193.073.148.122.32.024.517-.098.197-.147.32-.295.493-.147.172-.31.385-.442.517-.147.147-.301.307-.129.603.172.295.764 1.26 1.64 2.041 1.127 1.004 2.077 1.316 2.372 1.464.295.147.467.123.639-.074.172-.197.737-.862.933-1.157.197-.296.393-.246.663-.148.271.099 1.72.811 2.015.959.295.148.491.222.565.345.073.123.073.714-.173 1.407z"/>
+            </svg>
+            <span data-i18n="guide.wa.btn">Hubungi Saya via WhatsApp (0813-7414-1166)</span>
+          </a>
+          <span class="wa-number-note" data-i18n="guide.wa.note">Respon cepat · Langsung terhubung ke pengembang resmi RamSawit</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;">
+            <img src="images/logo.png" alt="Logo RamSawit" width="56" height="56" />
+            <span class="brand-name" style="font-size:1.4rem;font-weight:800;">RamSawit</span>
+          </div>
+          <p data-i18n="ft.tag">Aplikasi kasir &amp; manajemen operasional ram timbangan kelapa sawit.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="ft.pages">Halaman</h4>
+          <a href="index.html" data-i18n="nav.home">Beranda</a>
+          <a href="fitur.html" data-i18n="nav.features">Fitur</a>
+          <a href="panduan.html" data-i18n="nav.guide">Panduan</a>
+          <a href="changelog.html" data-i18n="nav.changelog">Changelog</a>
+          <a href="privasi.html" data-i18n="nav.privacy">Kebijakan Privasi</a>
+          <a href="syarat.html" data-i18n="nav.terms">Syarat Penggunaan</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="ft.social">Dokumentasi &amp; Sumber</h4>
+          <a href="https://github.com/Mfkr07/Kasir_TBS_Sawit" target="_blank" rel="noopener">GitHub Repository</a>
+          <a href="index.html#video">Demo Video</a>
+          <a href="fitur.html">Dokumentasi Fitur &amp; Visual</a>
+          <a href="changelog.html">Catatan Rilis (v2.5.10)</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="ft.contact">Kontak Pengembang</h4>
+          <a href="https://wa.me/6281374141166?text=Halo%2C%20saya%20tertarik%20menggunakan%20aplikasi%20RamSawit%20tanpa%20ribet%20(dibantu%20setup).%20Bisa%20dibantu%20info%20lebih%20lanjut%3F" target="_blank" rel="noopener noreferrer">WhatsApp: +62 813-7414-1166</a>
+          <a href="https://t.me/mfkr07" target="_blank" rel="noopener">Telegram: @mfkr07</a>
+          <a href="mailto:calonmaou@gmail.com">calonmaou@gmail.com</a>
+          <span>Dukungan Operasional Ram Sawit</span>
+          <span>Jambi, Indonesia</span>
+        </div>
+      </div>
+      <div class="footer-copy">
+        <span>© 2026 RamSawit · v2.5.10</span>
+        <span data-i18n="ft.rights">Hak cipta dilindungi.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js?v=20261208_v6"></script>
+</body>
+</html>

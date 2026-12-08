@@ -1314,3 +1314,651 @@ footer { background: #0b1220; color: #aab6d3; padding: 64px 0 36px; margin-top: 
     gap: 8px !important;
   }
 }
+
+/* ============================================================
+   Fase 6 — Panduan Lengkap (TOC, SQL Box, Kartu Operasional,
+   Video Preview Banner, Status Aktif & WhatsApp CTA)
+   ============================================================ */
+
+/* ---------- Active Status Pill (Requirements) ---------- */
+.status-active-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--success);
+}
+.status-active-pill::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 0 3px rgba(36, 161, 72, 0.18);
+  flex-shrink: 0;
+}
+
+/* ---------- Video Demo Coming-Soon Preview Banner ---------- */
+.video-banner-card {
+  max-width: 960px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.video-banner-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  align-items: stretch;
+}
+.video-banner-media {
+  position: relative;
+  background: #0b1220;
+  border-right: 1px solid var(--line);
+  min-height: 260px;
+  overflow: hidden;
+}
+.video-banner-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+  display: block;
+  opacity: 0.92;
+  transition: transform 0.4s ease;
+}
+.video-banner-card:hover .video-banner-media img {
+  transform: scale(1.02);
+}
+.video-banner-media-tag {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(22, 22, 22, 0.86);
+  color: #f4f4f4;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 5px 11px;
+  border-radius: var(--radius-sm);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+.video-banner-content {
+  padding: 32px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 14px;
+}
+.video-soon-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary);
+  padding: 4px 11px;
+  border-radius: var(--radius-sm);
+}
+.video-banner-content h3 {
+  font-size: 1.32rem;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 0;
+}
+.video-banner-content p {
+  font-size: 0.94rem;
+  color: var(--ink-2);
+  line-height: 1.6;
+  margin: 0;
+}
+.video-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* ---------- Sticky Jump-Link Table of Contents (panduan.html) ---------- */
+.guide-toc-wrap {
+  position: sticky;
+  top: var(--nav-h);
+  z-index: 85;
+  background: color-mix(in srgb, var(--bg) 93%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.guide-toc {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.guide-toc::-webkit-scrollbar {
+  display: none;
+}
+.guide-toc-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--ink-3);
+  padding-right: 8px;
+  margin-right: 4px;
+  border-right: 1px solid var(--line);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.guide-toc a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.guide-toc a:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.guide-toc a.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: var(--primary);
+  font-weight: 700;
+}
+
+.guide-section {
+  padding: 68px 0;
+  scroll-margin-top: 132px;
+  border-bottom: 1px solid var(--line);
+}
+.guide-section.no-border {
+  border-bottom: 0;
+}
+.guide-section-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-left: 3px solid var(--primary);
+  padding: 5px 12px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin-bottom: 14px;
+}
+
+.guide-platform-block {
+  margin-top: 32px;
+}
+.guide-platform-block + .guide-platform-block {
+  margin-top: 44px;
+}
+.guide-platform-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.32rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+  color: var(--ink);
+}
+
+code.code-inline, .step code, .ops-card code, .guide-callout code {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84em;
+  background: var(--bg-soft);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+}
+
+.guide-callout {
+  margin-top: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--primary);
+  padding: 15px 18px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 0.91rem;
+  color: var(--ink-2);
+}
+.guide-callout.warn {
+  border-left-color: var(--warning);
+}
+.guide-callout.ok {
+  border-left-color: var(--success);
+}
+.guide-callout strong {
+  color: var(--ink);
+}
+
+/* ---------- IBM Carbon SQL Code Box & Toolbar ---------- */
+.sql-code-box {
+  background: #161616;
+  border: 1px solid #393939;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  margin-top: 20px;
+}
+[data-theme="dark"] .sql-code-box {
+  background: #0f0f0f;
+  border-color: #393939;
+}
+.sql-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #262626;
+  border-bottom: 1px solid #393939;
+  color: #f4f4f4;
+}
+.sql-file-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.sql-filename {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+.sql-filename svg {
+  color: #4589ff;
+  flex-shrink: 0;
+}
+.sql-badge {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #c6c6c6;
+  background: #393939;
+  border: 1px solid #525252;
+  padding: 3px 9px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+.sql-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sql-copy-btn,
+.sql-dl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-family: var(--font);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  min-height: 36px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.sql-copy-btn {
+  background: #0f62fe;
+  color: #ffffff;
+  border: 1px solid #0f62fe;
+}
+.sql-copy-btn:hover {
+  background: #0043ce;
+  border-color: #0043ce;
+}
+.sql-copy-btn.copied {
+  background: #24a148;
+  border-color: #24a148;
+  color: #ffffff;
+}
+.sql-dl-btn {
+  background: #393939;
+  color: #f4f4f4;
+  border: 1px solid #525252;
+}
+.sql-dl-btn:hover {
+  background: #4c4c4c;
+  color: #ffffff;
+}
+.sql-pre {
+  max-height: 420px;
+  overflow: auto;
+  margin: 0;
+  padding: 18px 20px;
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.82rem;
+  line-height: 1.58;
+  color: #f4f4f4;
+  white-space: pre;
+  tab-size: 4;
+  scrollbar-width: thin;
+  scrollbar-color: #525252 #161616;
+}
+.sql-pre.sql-pre-compact {
+  max-height: none;
+  padding: 16px 20px;
+}
+
+/* ---------- Operational Daily Workflow Cards (7 Modules) ---------- */
+.ops-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+.ops-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 26px 26px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.ops-card:hover {
+  box-shadow: var(--shadow-lg);
+}
+.ops-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.ops-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ops-num {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.ops-card-head h3 {
+  font-size: 1.18rem;
+  margin: 0;
+  color: var(--ink);
+}
+.ops-role-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-soft);
+  color: var(--ink-2);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+.ops-role-tag.admin-only {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+.ops-card p {
+  font-size: 0.94rem;
+  color: var(--ink-2);
+  margin-bottom: 12px;
+}
+.ops-list {
+  margin: 0 0 0 18px;
+  display: grid;
+  gap: 8px;
+  font-size: 0.92rem;
+  color: var(--ink-2);
+}
+.ops-list li strong {
+  color: var(--ink);
+}
+.ops-phase-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 14px 0;
+}
+.ops-phase {
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+}
+.ops-phase h4 {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+.ops-phase p {
+  font-size: 0.88rem;
+  margin: 0;
+  line-height: 1.55;
+}
+.sync-states {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+.sync-state-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 14px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-size: 0.86rem;
+  color: var(--ink-2);
+}
+.sync-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+.sync-dot.ok { background: #24a148; }
+.sync-dot.pending { background: #f1c21b; }
+.sync-dot.syncing { background: #0f62fe; }
+.sync-dot.offline { background: #8c8c8c; }
+
+/* ---------- Bagian 6: WhatsApp Setup Assistance CTA ---------- */
+.wa-cta-section {
+  padding: 72px 0 88px;
+  scroll-margin-top: 132px;
+}
+.wa-cta-card {
+  background: linear-gradient(135deg, #0b192c 0%, #102a45 55%, #0f3d2e 100%);
+  border: 1px solid #1f4d3d;
+  border-left: 5px solid #25D366;
+  border-radius: var(--radius);
+  padding: 48px 44px;
+  color: #ffffff;
+  box-shadow: var(--shadow-lg);
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 36px;
+  align-items: center;
+}
+.wa-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: #6ee7b7;
+  background: rgba(37, 211, 102, 0.14);
+  border: 1px solid rgba(37, 211, 102, 0.35);
+  padding: 5px 12px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 16px;
+}
+.wa-cta-copy h2 {
+  color: #ffffff;
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  margin-bottom: 14px;
+  line-height: 1.22;
+}
+.wa-cta-copy p {
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 1rem;
+  line-height: 1.65;
+  margin-bottom: 20px;
+}
+.wa-perks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+}
+.wa-perks li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+}
+.wa-perks li::before {
+  content: '✓';
+  color: #25D366;
+  font-weight: 800;
+}
+.wa-cta-action {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius);
+  padding: 24px;
+  text-align: center;
+}
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #25D366;
+  color: #071a10;
+  font-family: var(--font);
+  font-size: 0.96rem;
+  font-weight: 700;
+  min-height: 50px;
+  padding: 13px 20px;
+  border-radius: var(--radius-sm);
+  border: 1px solid #25D366;
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.28);
+  transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+.btn-whatsapp:hover {
+  background: #20bd5a;
+  border-color: #20bd5a;
+  color: #04120a;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.38);
+}
+.btn-whatsapp svg {
+  flex-shrink: 0;
+}
+.wa-number-note {
+  font-size: 0.83rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+@media (max-width: 900px) {
+  .video-banner-grid {
+    grid-template-columns: 1fr;
+  }
+  .video-banner-media {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    min-height: 210px;
+    max-height: 280px;
+  }
+  .wa-cta-card {
+    grid-template-columns: 1fr;
+    padding: 32px 24px;
+    gap: 24px;
+  }
+}
+@media (max-width: 700px) {
+  .guide-section {
+    padding: 48px 0;
+  }
+  .ops-card {
+    padding: 20px 18px;
+  }
+  .ops-phase-grid,
+  .sync-states {
+    grid-template-columns: 1fr;
+  }
+  .sql-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .sql-actions {
+    width: 100%;
+  }
+  .sql-copy-btn,
+  .sql-dl-btn {
+    flex: 1;
+  }
+  .video-banner-content {
+    padding: 24px 20px;
+  }
+}

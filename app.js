@@ -5,7 +5,7 @@
   /* ============ I18N ============ */
   var I18N = {
     id: {
-      'nav.home': 'Beranda', 'nav.features': 'Fitur', 'nav.install': 'Panduan Instalasi',
+      'nav.home': 'Beranda', 'nav.features': 'Fitur', 'nav.guide': 'Panduan', 'nav.install': 'Panduan',
       'nav.changelog': 'Changelog', 'nav.privacy': 'Kebijakan Privasi', 'nav.terms': 'Syarat Penggunaan',
       'nav.download': 'Unduh gratis', 'nav.search.ph': 'Cari…',
       'hero.eyebrow': 'v2.5.10 · kini dengan AI Analytics & ARM64',
@@ -34,8 +34,14 @@
       'gal.note': 'Screenshot diambil dari aplikasi asli · data contoh mode demo.',
       'vid.eyebrow': 'Video demo', 'vid.title': 'Lihat RamSawit beraksi',
       'vid.cta': 'Putar video demo', 'vid.soon': 'Video demo segera hadir',
+      'vid.badge_soon': 'Segera Hadir',
+      'vid.banner_title': 'Video Demo & Tutorial Lengkap Sedang Dipersiapkan',
+      'vid.banner_desc': 'Video panduan lengkap mulai dari instalasi, setup Supabase, hingga simulasi operasional penuh sedang dipersiapkan. Sementara itu, ikuti panduan tertulis lengkap kami.',
+      'vid.banner_btn': 'Buka Panduan Lengkap',
       'req.eyebrow': 'Kebutuhan sistem', 'req.title': 'Siap jalan di perangkatmu',
       'req.and': 'Android', 'req.win': 'Windows',
+      'req.win_status': 'Tersedia (Windows 10/11 64-bit)',
+      'dl.soon': 'Tersedia (Windows 10/11 64-bit)',
       'perm.title': 'Izin aplikasi',
       'perm.storage.t': 'Penyimpanan', 'perm.storage.d': 'Menyimpan database lokal agar aplikasi tetap berjalan offline.',
       'perm.net.t': 'Jaringan', 'perm.net.d': 'Sinkronisasi data ke cloud dan akses fitur AI saat online.',
@@ -120,10 +126,63 @@
       'tm.1t': 'Lisensi penggunaan', 'tm.1d': 'RamSawit diberikan gratis untuk operasional ram timbangan kelapa sawit. Dilarang menjual ulang, merekayasa balik (reverse-engineering), atau menghilangkan atribusi aplikasi.',
       'tm.2t': 'Tanggung jawab pengguna', 'tm.2d': 'Kamu bertanggung jawab atas keakuratan data yang dimasukkan (berat timbangan, harga, potongan). Kalkulator di situs ini hanya simulasi estimasi, bukan angka resmi transaksi.',
       'tm.3t': 'Ketersediaan layanan', 'tm.3d': 'Aplikasi berjalan offline-first; fitur cloud & AI membutuhkan koneksi internet dan dapat berubah tanpa pemberitahuan. Kami berupaya menjaga layanan tetap tersedia.',
-      'tm.4t': 'Batasan tanggung jawab', 'tm.4d': 'Pengembang tidak bertanggung jawab atas kerugian akibat kesalahan input data, perbedaan hasil timbangan, atau gangguan pihak ketiga (pabrik, jaringan).'
+      'tm.4t': 'Batasan tanggung jawab', 'tm.4d': 'Pengembang tidak bertanggung jawab atas kerugian akibat kesalahan input data, perbedaan hasil timbangan, atau gangguan pihak ketiga (pabrik, jaringan).',
+      'guide.hero.eyebrow': 'Panduan Resmi Enterprise · v2.5.10 & Skema SQL v2.6.0',
+      'guide.hero.title': 'Panduan Instalasi, Setup Cloud & Operasional RamSawit',
+      'guide.hero.sub': 'Ikuti panduan lengkap mulai dari pemasangan aplikasi di Android & Windows, setup database gratis Supabase, hingga pemakaian harian seluruh 7 alur operasional ram sawit.',
+      'guide.toc.label': 'Daftar Isi',
+      'guide.toc.1': '1. Instalasi Aplikasi',
+      'guide.toc.2': '2. Setup Supabase',
+      'guide.toc.3': '3. Script SQL Master',
+      'guide.toc.4': '4. Koneksi & Admin',
+      'guide.toc.5': '5. Cara Pakai Aplikasi',
+      'guide.toc.6': '6. Bantuan WhatsApp',
+      'guide.s1.num': 'Bagian 1 dari 6',
+      'guide.s1.title': 'Instalasi Aplikasi (Android & Windows)',
+      'guide.s1.sub': 'Pasang aplikasi kasir mandiri di ponsel Android maupun komputer meja timbangan Windows 64-bit.',
+      'guide.s2.num': 'Bagian 2 dari 6',
+      'guide.s2.title': 'Setup Database Cloud Gratis di Supabase (BYOD)',
+      'guide.s2.sub': 'RamSawit mengusung arsitektur Bring-Your-Own-Database: seluruh data transaksi tersimpan di akun cloud milik Anda sendiri secara gratis dan privat.',
+      'guide.s2.1t': 'Buat Project Supabase Baru',
+      'guide.s2.1d': 'Buka supabase.com, daftar akun gratis, klik "New Project", buat password database, dan pilih Region "Southeast Asia (Singapore)" agar koneksi dari Indonesia cepat. Tunggu ~2 menit hingga project aktif.',
+      'guide.s2.2t': 'Salin Project URL & Anon Key',
+      'guide.s2.2d': 'Masuk ke menu Project Settings (ikon roda gigi) → API. Salin "Project URL" (https://xxxx.supabase.co) serta API Key bagian "anon public" (eyJhbGci...).',
+      'guide.s2.3t': 'Buka SQL Editor → New Query',
+      'guide.s2.3d': 'Klik menu "SQL Editor" di bilah kiri Supabase, klik "+ New Query", tempelkan Script SQL Master pada Bagian 3 di bawah ini, lalu tekan tombol "Run".',
+      'guide.s2.note': 'Catatan Keamanan: Gunakan hanya kunci "anon public" di dalam aplikasi. Jangan pernah membagikan kunci rahasia "service_role" kepada siapa pun.',
+      'guide.s3.num': 'Bagian 3 dari 6',
+      'guide.s3.title': 'Script SQL Master Siap Copy-Paste',
+      'guide.s3.sub': 'Skrip tunggal ini membangun seluruh 10 tabel, trigger nomor nota otomatis, kolom kalkulasi presisi, 12 views laporan (security_invoker), serta kebijakan keamanan Row Level Security (RLS).',
+      'guide.sql.copy': 'Salin Script SQL',
+      'guide.sql.dl': 'Unduh .SQL',
+      'guide.sql.copied': '✓ Tersalin!',
+      'guide.sql.lines': '693 baris · PostgreSQL 15+',
+      'guide.s4.num': 'Bagian 4 dari 6',
+      'guide.s4.title': 'Menghubungkan Aplikasi & Aktivasi Akun Admin Pertama',
+      'guide.s4.sub': 'Sambungkan aplikasi RamSawit ke database Supabase Anda dan angkat akun pemilik menjadi Admin.',
+      'guide.s4.1t': 'Setup Organisasi & Database',
+      'guide.s4.1d': 'Buka aplikasi RamSawit. Di halaman Login, klik "Setup Organisasi & Database", isi Nama Organisasi, Project URL, dan Anon Key, klik "Uji Koneksi", lalu klik "Simpan".',
+      'guide.s4.2t': 'Daftar Akun Pertama di Aplikasi',
+      'guide.s4.2d': 'Pilih tab "Daftar" pada halaman Login, lalu daftarkan email & password Anda. Demi keamanan, setiap akun baru otomatis terdaftar dengan peran awal "kasir".',
+      'guide.s4.3t': 'Promosikan Menjadi Admin',
+      'guide.s4.3d': 'Jalankan query 1 baris di bawah ini pada SQL Editor Supabase (ganti dengan email Anda), lalu Logout & Login ulang di aplikasi agar akses penuh Admin aktif.',
+      'guide.admin.label': 'Query Aktivasi Role Admin Pertama (Supabase SQL Editor)',
+      'guide.admin.copy': 'Salin Query Admin',
+      'guide.s4.note': 'Tips Multi-Perangkat & Karyawan: Untuk HP/PC kasir lainnya, cukup masukkan URL & Anon Key yang sama pada menu Setup Organisasi, lalu daftarkan akun kasir lewat tab "Daftar" tanpa perlu menjalankan SQL lagi.',
+      'guide.s5.num': 'Bagian 5 dari 6',
+      'guide.s5.title': 'Panduan Lengkap Pemakaian Aplikasi (Operasional Harian)',
+      'guide.s5.sub': 'Tujuh alur kerja terpadu untuk menjalankan operasional ram timbangan kelapa sawit secara rapi dan siap audit.',
+      'guide.wa.eyebrow': 'Layanan Setup Terima Beres',
+      'guide.wa.title': 'Ingin langsung menggunakannya tanpa ribet? Hubungi saya',
+      'guide.wa.desc': 'Tidak ingin repot membuat akun Supabase, menjalankan script SQL, atau mengatur server AI sendiri? Saya siap membantu setup lengkap sampai aplikasi RamSawit langsung siap pakai di komputer timbangan dan HP Anda.',
+      'guide.wa.p1': 'Setup Cloud Supabase & Keamanan RLS',
+      'guide.wa.p2': 'Konfigurasi PC Timbangan & HP Owner',
+      'guide.wa.p3': 'Pendampingan Operasional Awal',
+      'guide.wa.btn': 'Hubungi Saya via WhatsApp (0813-7414-1166)',
+      'guide.wa.note': 'Respon cepat · Langsung terhubung ke pengembang resmi RamSawit'
     },
     en: {
-      'nav.home': 'Home', 'nav.features': 'Features', 'nav.install': 'Install Guide',
+      'nav.home': 'Home', 'nav.features': 'Features', 'nav.guide': 'Guide', 'nav.install': 'Guide',
       'nav.changelog': 'Changelog', 'nav.privacy': 'Privacy Policy', 'nav.terms': 'Terms of Use',
       'nav.download': 'Download free', 'nav.search.ph': 'Search…',
       'hero.eyebrow': 'v2.5.10 · now with AI Analytics & ARM64',
@@ -152,8 +211,14 @@
       'gal.note': 'Screenshots taken from the real app · demo sample data.',
       'vid.eyebrow': 'Demo video', 'vid.title': 'See RamSawit in action',
       'vid.cta': 'Play demo video', 'vid.soon': 'Demo video coming soon',
+      'vid.badge_soon': 'Coming Soon',
+      'vid.banner_title': 'Full Walkthrough & Live Demo Video in Preparation',
+      'vid.banner_desc': 'A complete video guide covering installation, Supabase setup, and full operational simulation is currently being prepared. In the meantime, follow our complete written guide.',
+      'vid.banner_btn': 'Open Complete Guide',
       'req.eyebrow': 'System requirements', 'req.title': 'Ready for your devices',
       'req.and': 'Android', 'req.win': 'Windows',
+      'req.win_status': 'Available (Windows 10/11 64-bit)',
+      'dl.soon': 'Available (Windows 10/11 64-bit)',
       'perm.title': 'App permissions',
       'perm.storage.t': 'Storage', 'perm.storage.d': 'Stores the local database so the app keeps working offline.',
       'perm.net.t': 'Network', 'perm.net.d': 'Syncs data to the cloud and powers AI features when online.',
@@ -238,7 +303,60 @@
       'tm.1t': 'License', 'tm.1d': 'RamSawit is provided free for palm oil weighbridge operations. Reselling, reverse-engineering, or removing app attribution is prohibited.',
       'tm.2t': 'User responsibility', 'tm.2d': 'You are responsible for the accuracy of entered data (scale weights, prices, deductions). The calculator on this site is an estimate simulation, not official transaction figures.',
       'tm.3t': 'Service availability', 'tm.3d': 'The app runs offline-first; cloud & AI features need internet and may change without notice. We strive to keep the service available.',
-      'tm.4t': 'Limitation of liability', 'tm.4d': 'The developer is not liable for losses from data entry errors, scale discrepancies, or third-party disruptions (mills, networks).'
+      'tm.4t': 'Limitation of liability', 'tm.4d': 'The developer is not liable for losses from data entry errors, scale discrepancies, or third-party disruptions (mills, networks).',
+      'guide.hero.eyebrow': 'Official Enterprise Guide · App v2.5.10 & SQL Schema v2.6.0',
+      'guide.hero.title': 'RamSawit Installation, Cloud Setup & Operations Guide',
+      'guide.hero.sub': 'Step-by-step instructions from installing on Android & Windows and configuring your free Supabase database to running all 7 daily weighbridge workflows.',
+      'guide.toc.label': 'Contents',
+      'guide.toc.1': '1. App Installation',
+      'guide.toc.2': '2. Supabase Setup',
+      'guide.toc.3': '3. Master SQL Script',
+      'guide.toc.4': '4. Connect & Admin',
+      'guide.toc.5': '5. Daily Operations',
+      'guide.toc.6': '6. WhatsApp Setup Help',
+      'guide.s1.num': 'Part 1 of 6',
+      'guide.s1.title': 'App Installation (Android & Windows)',
+      'guide.s1.sub': 'Install the standalone cashier app on Android phones or 64-bit Windows weighbridge PCs.',
+      'guide.s2.num': 'Part 2 of 6',
+      'guide.s2.title': 'Free Cloud Database Setup on Supabase (BYOD)',
+      'guide.s2.sub': 'RamSawit uses a Bring-Your-Own-Database architecture: all operational records stay private in your own free Supabase cloud project.',
+      'guide.s2.1t': 'Create a New Supabase Project',
+      'guide.s2.1d': 'Visit supabase.com, sign up for free, click "New Project", set a database password, and pick the "Southeast Asia (Singapore)" region for lowest latency. Wait ~2 minutes until active.',
+      'guide.s2.2t': 'Copy Project URL & Anon Key',
+      'guide.s2.2d': 'Go to Project Settings (gear icon) → API. Copy your "Project URL" (https://xxxx.supabase.co) and the "anon public" API Key (eyJhbGci...).',
+      'guide.s2.3t': 'Open SQL Editor → New Query',
+      'guide.s2.3d': 'Open "SQL Editor" in the left sidebar, click "+ New Query", paste the entire Master SQL Script from Part 3 below, and click "Run".',
+      'guide.s2.note': 'Security Note: Only enter the "anon public" key in the app. Never share your secret "service_role" key.',
+      'guide.s3.num': 'Part 3 of 6',
+      'guide.s3.title': 'Copy-Paste Master SQL Script',
+      'guide.s3.sub': 'This single script provisions all 10 tables, auto-numbering triggers, generated financial columns, 12 security_invoker analytics views, and hardened Row Level Security (RLS) policies.',
+      'guide.sql.copy': 'Copy SQL Script',
+      'guide.sql.dl': 'Download .SQL',
+      'guide.sql.copied': '✓ Copied!',
+      'guide.sql.lines': '693 lines · PostgreSQL 15+',
+      'guide.s4.num': 'Part 4 of 6',
+      'guide.s4.title': 'Connecting the App & Activating Your First Admin Account',
+      'guide.s4.sub': 'Link RamSawit to your Supabase project and promote the owner account to Admin.',
+      'guide.s4.1t': 'Organization & Database Setup',
+      'guide.s4.1d': 'Open RamSawit. On the Login screen, click "Setup Organisasi & Database", enter Organization Name, Project URL, and Anon Key, click "Uji Koneksi" (Test Connection), then click "Simpan" (Save).',
+      'guide.s4.2t': 'Sign Up Your First Account',
+      'guide.s4.2d': 'Switch to the "Daftar" (Sign Up) tab on the Login page and register your email & password. For security, self-registered accounts always start with the "kasir" (cashier) role.',
+      'guide.s4.3t': 'Promote Account to Admin',
+      'guide.s4.3d': 'Run the 1-line SQL query below in Supabase SQL Editor (replace with your registered email), then Log Out and Log In again in the app to unlock all Admin features.',
+      'guide.admin.label': 'First Admin Role Promotion Query (Supabase SQL Editor)',
+      'guide.admin.copy': 'Copy Admin Query',
+      'guide.s4.note': 'Multi-Device & Staff Tip: On additional cashier phones or PCs, simply enter the same Project URL & Anon Key in Organization Setup and register staff via the "Daftar" tab — no extra SQL needed.',
+      'guide.s5.num': 'Part 5 of 6',
+      'guide.s5.title': 'Complete Daily Operations Guide',
+      'guide.s5.sub': 'Seven integrated workflows to run your palm oil weighbridge cleanly and audit-ready.',
+      'guide.wa.eyebrow': 'Turnkey Setup Service',
+      'guide.wa.title': 'Want to start using it right away without the hassle? Contact me',
+      'guide.wa.desc': 'Don’t want to bother creating a Supabase account, running SQL scripts, or configuring an AI server yourself? I am ready to handle the complete setup so RamSawit is ready to use on your weighbridge PC and phone.',
+      'guide.wa.p1': 'Supabase Cloud & RLS Security Setup',
+      'guide.wa.p2': 'Weighbridge PC & Owner Phone Config',
+      'guide.wa.p3': 'Initial Operational Onboarding',
+      'guide.wa.btn': 'Contact Me via WhatsApp (0813-7414-1166)',
+      'guide.wa.note': 'Fast response · Direct chat with the official RamSawit developer'
     }
   };
 
@@ -275,18 +393,23 @@
 
   /* ============ SEARCH ============ */
   var SEARCH_INDEX = [
-    { t: { id: 'Beranda', en: 'Home' }, d: { id: 'Halaman utama portal', en: 'Portal main page' }, u: 'index.html' },
-    { t: { id: 'Fitur aplikasi', en: 'App features' }, d: { id: '8 modul operasional RamSawit', en: '8 RamSawit operational modules' }, u: 'fitur.html' },
-    { t: { id: 'Kalkulator Margin TBS', en: 'FFB Margin Calculator' }, d: { id: 'Simulasi pembelian & penjualan', en: 'Purchase & sales simulation' }, u: 'index.html#kalkulator' },
-    { t: { id: 'Panduan Instalasi', en: 'Install Guide' }, d: { id: 'Cara memasang APK di Android', en: 'How to install the APK on Android' }, u: 'instalasi.html' },
-    { t: { id: 'Changelog', en: 'Changelog' }, d: { id: 'Riwayat versi aplikasi', en: 'App version history' }, u: 'changelog.html' },
-    { t: { id: 'Unduh APK Android', en: 'Download Android APK' }, d: { id: 'RamSawit v2.5.10 (ARM64)', en: 'RamSawit v2.5.10 (ARM64)' }, u: 'index.html#unduh' },
-    { t: { id: 'Unduh Aplikasi Windows', en: 'Download Windows App' }, d: { id: 'RamSawit v2.5.10 (ZIP 64-bit)', en: 'RamSawit v2.5.10 (64-bit ZIP)' }, u: 'index.html#unduh' },
-    { t: { id: 'Fitur & Tangkapan Layar', en: 'Features & Screenshots' }, d: { id: 'Dashboard, transaksi, AI Analytics', en: 'Dashboard, transactions, AI Analytics' }, u: 'fitur.html' },
-    { t: { id: 'Kebijakan Privasi', en: 'Privacy Policy' }, d: { id: 'Perlindungan data pengguna', en: 'User data protection' }, u: 'privasi.html' },
-    { t: { id: 'Syarat Penggunaan', en: 'Terms of Use' }, d: { id: 'Ketentuan layanan', en: 'Service terms' }, u: 'syarat.html' },
-    { t: { id: 'AI Analytics', en: 'AI Analytics' }, d: { id: 'Asisten AI untuk insight bisnis', en: 'AI assistant for business insight' }, u: 'fitur.html' },
-    { t: { id: 'Pertanyaan umum', en: 'FAQ' }, d: { id: 'Jawaban atas pertanyaan umum', en: 'Answers to common questions' }, u: 'index.html#faq' }
+    { t: { id: 'Beranda', en: 'Home' }, d: { id: 'Halaman utama portal RamSawit', en: 'RamSawit portal main page' }, u: 'index.html' },
+    { t: { id: 'Panduan Lengkap & Instalasi', en: 'Complete Guide & Installation' }, d: { id: 'Pasang APK Android & paket Windows 64-bit', en: 'Install Android APK & 64-bit Windows package' }, u: 'panduan.html#instalasi' },
+    { t: { id: 'Setup Database Supabase (BYOD)', en: 'Supabase Cloud Database Setup' }, d: { id: 'Buat akun cloud gratis, Project URL & Anon Key', en: 'Create free cloud project, Project URL & Anon Key' }, u: 'panduan.html#supabase' },
+    { t: { id: 'Script SQL Master (v2.6.0)', en: 'Master SQL Script (v2.6.0)' }, d: { id: 'Salin / unduh master_tenant_schema.sql siap pakai', en: 'Copy or download ready-to-run master_tenant_schema.sql' }, u: 'panduan.html#sql-script' },
+    { t: { id: 'Koneksi Aplikasi & Aktivasi Admin', en: 'Connect App & Promote Admin' }, d: { id: 'Setup Organisasi & query SQL aktivasi role Admin', en: 'Organization Setup & Admin role SQL query' }, u: 'panduan.html#koneksi-admin' },
+    { t: { id: 'Panduan Pemakaian & Kasir Pembelian TBS', en: 'Operations Guide & FFB Cashier' }, d: { id: 'Input nota multi-item, potongan %, tunai/non-tunai & void', en: 'Multi-item receipt, deduction %, cash/transfer & void' }, u: 'panduan.html#cara-pakai' },
+    { t: { id: 'Panduan Pengiriman Pabrik PKS 2 Fase', en: '2-Phase Mill Delivery Guide' }, d: { id: 'Fase 1 Berangkat RAM hingga Fase 2 Slip Timbang & Susut', en: 'Phase 1 RAM dispatch to Phase 2 mill slip & shrinkage' }, u: 'panduan.html#cara-pakai' },
+    { t: { id: 'Pengeluaran, Saldo Modal & Ekspor Laporan', en: 'Expenses, Capital Balance & Report Export' }, d: { id: 'Top-up modal Admin, pengeluaran harian, Excel & PDF', en: 'Admin capital top-up, daily expenses, Excel & PDF' }, u: 'panduan.html#cara-pakai' },
+    { t: { id: 'AI Analytics Advisor & Mode Offline', en: 'AI Analytics Advisor & Offline Sync' }, d: { id: 'Setup endpoint 9Router/Gemini/Ollama & SyncStatusBar', en: 'Configure 9Router/Gemini/Ollama & SyncStatusBar' }, u: 'panduan.html#cara-pakai' },
+    { t: { id: 'Bantuan Setup Terima Beres (WhatsApp)', en: 'Turnkey Setup Assistance (WhatsApp)' }, d: { id: 'Hubungi pengembang 0813-7414-1166 untuk dibantu setup', en: 'Contact developer +62 813-7414-1166 for full setup help' }, u: 'panduan.html#bantuan-wa' },
+    { t: { id: 'Fitur Aplikasi (8 Modul)', en: 'App Features (8 Modules)' }, d: { id: 'Dokumentasi visual 8 modul operasional RamSawit', en: 'Visual documentation of 8 operational modules' }, u: 'fitur.html' },
+    { t: { id: 'Kalkulator Margin TBS', en: 'FFB Margin Calculator' }, d: { id: 'Simulasi interaktif pembelian petani & penjualan PKS', en: 'Interactive farmer purchase & mill sales simulation' }, u: 'index.html#kalkulator' },
+    { t: { id: 'Unduh APK Android & Windows', en: 'Download Android APK & Windows' }, d: { id: 'RamSawit v2.5.10 (ARM64 27.2 MB & Windows ZIP 15.3 MB)', en: 'RamSawit v2.5.10 (ARM64 27.2 MB & Windows ZIP 15.3 MB)' }, u: 'index.html#unduh' },
+    { t: { id: 'Changelog', en: 'Changelog' }, d: { id: 'Riwayat versi dan pembaruan aplikasi', en: 'App version and release history' }, u: 'changelog.html' },
+    { t: { id: 'Kebijakan Privasi', en: 'Privacy Policy' }, d: { id: 'Perlindungan & kepemilikan data pengguna', en: 'User data privacy & ownership' }, u: 'privasi.html' },
+    { t: { id: 'Syarat Penggunaan', en: 'Terms of Use' }, d: { id: 'Ketentuan lisensi & layanan', en: 'License & service terms' }, u: 'syarat.html' },
+    { t: { id: 'Pertanyaan Umum (FAQ)', en: 'FAQ' }, d: { id: 'Jawaban atas pertanyaan umum seputar RamSawit', en: 'Answers to common questions about RamSawit' }, u: 'index.html#faq' }
   ];
   function initSearch() {
     var input = document.getElementById('searchInput');
@@ -767,37 +890,113 @@
         a.addEventListener('click', function () { links.classList.remove('open'); });
       });
     }
-    // active link
+    // active link (supports clean URLs such as /panduan and /panduan.html)
     var path = location.pathname.split('/').pop() || 'index.html';
+    var cleanPath = path.replace(/\.html$/i, '') || 'index';
     document.querySelectorAll('.nav-links a').forEach(function (a) {
-      var href = a.getAttribute('href');
-      if (href === path || (path === '' && href === 'index.html')) a.classList.add('active');
+      var href = a.getAttribute('href') || '';
+      var cleanHref = href.split('#')[0].replace(/\.html$/i, '') || 'index';
+      if (href === path || cleanHref === cleanPath) a.classList.add('active');
     });
+  }
+
+  /* ============ SQL & CODE COPY BUTTONS + GUIDE TOC ============ */
+  function copyTextToClipboard(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) resolve();
+        else reject(new Error('execCommand copy failed'));
+      } catch (err) {
+        reject(err);
+      }
+    });
+  }
+
+  function initCodeCopy() {
+    var buttons = document.querySelectorAll('[data-copy-target]');
+    if (!buttons.length) return;
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var targetId = btn.getAttribute('data-copy-target');
+        var codeEl = document.getElementById(targetId);
+        if (!codeEl) return;
+        var rawSql = codeEl.textContent || '';
+        var labelEl = btn.querySelector('[data-copy-label]');
+        var origText = labelEl ? labelEl.textContent : btn.textContent;
+
+        copyTextToClipboard(rawSql).then(function () {
+          var copiedMsg = (I18N[lang()] && I18N[lang()]['guide.sql.copied']) || '✓ Tersalin!';
+          btn.classList.add('copied');
+          if (labelEl) labelEl.textContent = copiedMsg;
+          else btn.textContent = copiedMsg;
+          clearTimeout(btn._copyTimer);
+          btn._copyTimer = setTimeout(function () {
+            btn.classList.remove('copied');
+            if (labelEl) labelEl.textContent = origText;
+            else btn.textContent = origText;
+          }, 2500);
+        }).catch(function (err) {
+          console.error('Gagal menyalin teks:', err);
+        });
+      });
+    });
+  }
+
+  function initGuideToc() {
+    var tocLinks = document.querySelectorAll('.guide-toc a[href^="#"]');
+    if (!tocLinks.length || !('IntersectionObserver' in window)) return;
+    var map = {};
+    var sections = [];
+    tocLinks.forEach(function (link) {
+      var id = link.getAttribute('href').slice(1);
+      var sec = document.getElementById(id);
+      if (sec) {
+        map[id] = link;
+        sections.push(sec);
+      }
+    });
+    if (!sections.length) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          tocLinks.forEach(function (l) { l.classList.remove('active'); });
+          var activeLink = map[entry.target.id];
+          if (activeLink) activeLink.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-20% 0px -68% 0px', threshold: 0 });
+    sections.forEach(function (s) { io.observe(s); });
   }
 
   /* ============ VIDEO DEMO ============ */
   function initVideoDemo() {
-    var trigger = document.getElementById('videoPlayTrigger') || document.getElementById('videoDemoBox');
+    var trigger = document.getElementById('videoPlayTrigger');
     var previewLayer = document.getElementById('videoPreviewLayer');
-    var player = document.getElementById('localVideoPlayer');
     var ytContainer = document.getElementById('youtubeEmbedContainer');
-
     var youtubeVideoId = window.YOUTUBE_DEMO_ID || '';
 
-    if (trigger && player) {
-      trigger.addEventListener('click', function () {
-        if (youtubeVideoId && ytContainer) {
+    if (youtubeVideoId && ytContainer) {
+      if (trigger) {
+        trigger.addEventListener('click', function () {
           if (previewLayer) previewLayer.style.display = 'none';
           ytContainer.style.display = 'block';
           ytContainer.innerHTML = '<iframe width="100%" height="100%" src="https://www.youtube.com/embed/' + encodeURIComponent(youtubeVideoId) + '?autoplay=1&rel=0" title="Demo Video RamSawit Enterprise" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border:none; width:100%; height:100%; border-radius:inherit;"></iframe>';
-        } else {
-          if (previewLayer) previewLayer.style.display = 'none';
-          player.style.display = 'block';
-          player.play().catch(function (e) {
-            console.log('Video playback error / autoplay policy:', e);
-          });
-        }
-      });
+        });
+      }
     }
   }
 
@@ -809,8 +1008,8 @@
     if (tb) tb.addEventListener('click', function () { applyTheme(theme() === 'dark' ? 'light' : 'dark'); });
     var lb = document.getElementById('langBtn');
     if (lb) lb.addEventListener('click', function () { applyLang(lang() === 'id' ? 'en' : 'id'); initSearch(); });
-    initNav(); initSearch(); initCarousels(); initReveal(); initCalc(); initVideoDemo();
-    window.scrollTo(0, 0);
+    initNav(); initSearch(); initCarousels(); initReveal(); initCalc(); initVideoDemo(); initCodeCopy(); initGuideToc();
+    if (!location.hash) window.scrollTo(0, 0);
   });
   // Lightbox for module previews
   const modal = document.createElement('div');
