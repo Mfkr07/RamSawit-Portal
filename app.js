@@ -33,10 +33,11 @@
       'gal.3t': 'AI Analytics', 'gal.3d': 'Konsultasi bisnis, rekomendasi harga beli, dan deteksi anomali sortasi.',
       'gal.note': 'Screenshot diambil dari aplikasi asli · data contoh mode demo.',
       'vid.eyebrow': 'Video demo', 'vid.title': 'Lihat RamSawit beraksi',
-      'vid.cta': 'Putar video demo', 'vid.soon': 'Video demo segera hadir',
-      'vid.badge_soon': 'Segera Hadir',
-      'vid.banner_title': 'Video Demo & Tutorial Lengkap Sedang Dipersiapkan',
-      'vid.banner_desc': 'Video panduan lengkap mulai dari instalasi, setup Supabase, hingga simulasi operasional penuh sedang dipersiapkan. Sementara itu, ikuti panduan tertulis lengkap kami.',
+      'vid.cta': 'Putar Video Demo', 'vid.soon': 'Video demo tersedia',
+      'vid.yt_btn': 'Tonton di YouTube',
+      'vid.badge_soon': 'Video Demo Resmi · YouTube',
+      'vid.banner_title': 'Tonton Panduan & Demo Lengkap RamSawit',
+      'vid.banner_desc': 'Pelajari alur lengkap mulai dari instalasi di Android & Windows, setup database Supabase dari nol, hingga demo kasir pembelian TBS, pengiriman PKS, dan AI Analytics.',
       'vid.banner_btn': 'Buka Panduan Lengkap',
       'req.eyebrow': 'Kebutuhan sistem', 'req.title': 'Siap jalan di perangkatmu',
       'req.and': 'Android', 'req.win': 'Windows',
@@ -210,10 +211,11 @@
       'gal.3t': 'AI Analytics', 'gal.3d': 'Business consultation, buy-price advice, and grading anomaly detection.',
       'gal.note': 'Screenshots taken from the real app · demo sample data.',
       'vid.eyebrow': 'Demo video', 'vid.title': 'See RamSawit in action',
-      'vid.cta': 'Play demo video', 'vid.soon': 'Demo video coming soon',
-      'vid.badge_soon': 'Coming Soon',
-      'vid.banner_title': 'Full Walkthrough & Live Demo Video in Preparation',
-      'vid.banner_desc': 'A complete video guide covering installation, Supabase setup, and full operational simulation is currently being prepared. In the meantime, follow our complete written guide.',
+      'vid.cta': 'Play Demo Video', 'vid.soon': 'Demo video available',
+      'vid.yt_btn': 'Watch on YouTube',
+      'vid.badge_soon': 'Official Demo Video · YouTube',
+      'vid.banner_title': 'Watch Complete RamSawit Demo & Walkthrough',
+      'vid.banner_desc': 'Follow the full walkthrough covering Android & Windows installation, Supabase database setup from scratch, FFB cashier recording, mill deliveries, and AI Analytics.',
       'vid.banner_btn': 'Open Complete Guide',
       'req.eyebrow': 'System requirements', 'req.title': 'Ready for your devices',
       'req.and': 'Android', 'req.win': 'Windows',
@@ -985,18 +987,21 @@
   /* ============ VIDEO DEMO ============ */
   function initVideoDemo() {
     var trigger = document.getElementById('videoPlayTrigger');
+    var mediaTrigger = document.getElementById('videoMediaTrigger');
     var previewLayer = document.getElementById('videoPreviewLayer');
     var ytContainer = document.getElementById('youtubeEmbedContainer');
-    var youtubeVideoId = window.YOUTUBE_DEMO_ID || '';
+    var youtubeVideoId = window.YOUTUBE_DEMO_ID || 'G1Fx0qbezvg';
+
+    function playVideo() {
+      if (!youtubeVideoId || !ytContainer) return;
+      if (previewLayer) previewLayer.style.display = 'none';
+      ytContainer.style.display = 'block';
+      ytContainer.innerHTML = '<iframe width="100%" height="100%" src="https://www.youtube.com/embed/' + encodeURIComponent(youtubeVideoId) + '?autoplay=1&rel=0" title="Demo Video RamSawit Enterprise" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border:none; width:100%; height:100%; border-radius:inherit;"></iframe>';
+    }
 
     if (youtubeVideoId && ytContainer) {
-      if (trigger) {
-        trigger.addEventListener('click', function () {
-          if (previewLayer) previewLayer.style.display = 'none';
-          ytContainer.style.display = 'block';
-          ytContainer.innerHTML = '<iframe width="100%" height="100%" src="https://www.youtube.com/embed/' + encodeURIComponent(youtubeVideoId) + '?autoplay=1&rel=0" title="Demo Video RamSawit Enterprise" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border:none; width:100%; height:100%; border-radius:inherit;"></iframe>';
-        });
-      }
+      if (trigger) trigger.addEventListener('click', playVideo);
+      if (mediaTrigger) mediaTrigger.addEventListener('click', playVideo);
     }
   }
 

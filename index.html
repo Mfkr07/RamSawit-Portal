@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261208_v6" />
+  <link rel="stylesheet" href="styles.css?v=20261209_v7" />
   <link rel="icon" href="images/logo.png" type="image/png" />
 </head>
 <body>
@@ -389,20 +389,31 @@
       </div>
       <div class="video-banner-card reveal" id="videoDemoBox">
         <div class="video-banner-grid" id="videoPreviewLayer">
-          <div class="video-banner-media">
-            <img src="screenshots/dashboard_admin_supabase_aktif.png" alt="Pratinjau Dashboard Operasional RamSawit" loading="lazy" />
+          <button type="button" class="video-banner-media video-play-trigger" id="videoMediaTrigger" aria-label="Putar Video Demo RamSawit di YouTube">
+            <img src="https://i.ytimg.com/vi/G1Fx0qbezvg/maxresdefault.jpg" onerror="this.onerror=null;this.src='screenshots/dashboard_admin_supabase_aktif.png'" alt="Pratinjau Video Demo RamSawit" loading="lazy" />
+            <span class="video-play-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </span>
             <span class="video-banner-media-tag">
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
               <span>RamSawit Enterprise v2.6.1</span>
             </span>
-          </div>
+          </button>
           <div class="video-banner-content">
-            <span class="video-soon-badge" data-i18n="vid.badge_soon">Segera Hadir</span>
-            <h3 data-i18n="vid.banner_title">Video Demo &amp; Tutorial Lengkap Sedang Dipersiapkan</h3>
-            <p data-i18n="vid.banner_desc">Video panduan lengkap mulai dari instalasi, setup Supabase, hingga simulasi operasional penuh sedang dipersiapkan. Sementara itu, ikuti panduan tertulis lengkap kami.</p>
+            <span class="video-soon-badge" data-i18n="vid.badge_soon">Video Demo Resmi · YouTube</span>
+            <h3 data-i18n="vid.banner_title">Tonton Panduan &amp; Demo Lengkap RamSawit</h3>
+            <p data-i18n="vid.banner_desc">Pelajari alur lengkap mulai dari instalasi di Android &amp; Windows, setup database Supabase dari nol, hingga demo kasir pembelian TBS, pengiriman PKS, dan AI Analytics.</p>
             <div class="video-banner-actions">
-              <a href="panduan.html" class="btn btn-primary">
-                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              <button type="button" id="videoPlayTrigger" class="btn btn-primary">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                <span data-i18n="vid.cta">Putar Video Demo</span>
+              </button>
+              <a href="https://youtu.be/G1Fx0qbezvg" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                <span data-i18n="vid.yt_btn">Tonton di YouTube</span>
+              </a>
+              <a href="panduan.html" class="btn btn-ghost">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
                 <span data-i18n="vid.banner_btn">Buka Panduan Lengkap</span>
               </a>
             </div>
@@ -630,6 +641,6 @@
   </footer>
 
   <div id="calcToast" class="calc-toast"></div>
-  <script src="app.js?v=20261208_v6"></script>
+  <script src="app.js?v=20261209_v7"></script>
 </body>
 </html>

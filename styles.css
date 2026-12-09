@@ -1356,10 +1356,35 @@ footer { background: #0b1220; color: #aab6d3; padding: 64px 0 36px; margin-top: 
 }
 .video-banner-media {
   position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
   background: #0b1220;
   border-right: 1px solid var(--line);
   min-height: 260px;
   overflow: hidden;
+  cursor: pointer;
+}
+.video-play-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(15, 98, 254, 0.92);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.video-banner-media:hover .video-play-circle {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: var(--primary);
 }
 .video-banner-media img {
   width: 100%;
